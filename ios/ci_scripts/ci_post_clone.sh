@@ -18,6 +18,10 @@ export PATH="$PATH:$HOME/flutter/bin"
 # Verify Flutter installation
 flutter --version
 
+# Precache iOS artifacts (required before pod install)
+echo "Precaching iOS artifacts..."
+flutter precache --ios
+
 # Get Flutter dependencies
 echo "Running flutter pub get..."
 flutter pub get
