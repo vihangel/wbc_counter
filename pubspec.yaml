@@ -6,10 +6,11 @@ description: A new Flutter project.
 # pub.dev using `flutter pub publish`. This is preferred for private packages.
 publish_to: "none" # Remove this line if you wish to publish to pub.dev
 
-version: 1.0.8+13
+version: 1.0.9+14
 
 environment:
   sdk: ">=3.5.0 <4.0.0"
+  flutter: ">=3.22.0"
 
 dependencies:
   flutter:
@@ -62,7 +63,7 @@ dev_dependencies:
   intl_utils: ^2.8.8
 
 dependency_overrides:
-  intl: ^0.19.0
+  intl: ^0.20.2
 
 flutter:
   uses-material-design: true
