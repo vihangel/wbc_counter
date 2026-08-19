@@ -25,6 +25,6 @@ flutter pub get
 # Install CocoaPods dependencies
 echo "Running pod install..."
 cd ios
-pod install
+pod install --repo-update
 
 echo "=== CI Post Clone Complete ==="
