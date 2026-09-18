@@ -136,7 +136,7 @@
     "pilosasTitle": "Hairy",
     "myeloblastTitle": "Myeloblasts",
     "bastoneteTitle": "Band cells",
-    "experimentalFeature": "Ang tampok na ito ay eksperimento at gumagamit ng Roboflow API.",
+    "experimentalFeature": "Ang tampok na ito ay eksperimento at gumagamit ng Gemini API.",
     "dataDisclaimer": "Ang mga ibinigay na datos ay hindi dapat ituring na ganap o kumpirmatoryo.",
     "uploadFromGallery": "Mag-upload mula sa Gallery",
     "useCamera": "Gamitin ang Camera",

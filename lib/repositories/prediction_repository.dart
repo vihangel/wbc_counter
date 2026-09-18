@@ -1,54 +1,50 @@
 import 'dart:convert';
 import 'dart:typed_data';
 
-import 'package:firebase_storage/firebase_storage.dart';
-import 'package:http/http.dart' as http;
+import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:wbc_counter/models/predicition_model.dart';
 
+/// Calls the `analyze-cell-image` Supabase Edge Function — the Gemini
+/// call itself, the API key and the credit check/deduction all happen
+/// server-side (see supabase/functions/analyze-cell-image/index.ts). The
+/// client never talks to Gemini directly, so the API key can't be
+/// extracted from the app binary.
 class PredictionRepository {
-  final String baseUrl;
-  final String apiKey;
+  final _client = Supabase.instance.client;
 
-  PredictionRepository({required this.baseUrl, required this.apiKey});
-
-  Future<String> uploadImageToFirebase(
-      Uint8List imageData, String fileName) async {
-    try {
-      final storageRef =
-          FirebaseStorage.instance.ref().child('images/$fileName');
-      final uploadTask = storageRef.putData(imageData);
-      await uploadTask;
-      final downloadUrl = await storageRef.getDownloadURL();
-      return downloadUrl;
-    } catch (e) {
-      throw Exception('Failed to upload image to Firebase: $e');
+  String _mimeTypeFor(String type) {
+    final extension = type.split('/').last.toLowerCase();
+    switch (extension) {
+      case 'png':
+        return 'image/png';
+      case 'webp':
+        return 'image/webp';
+      case 'heic':
+        return 'image/heic';
+      default:
+        return 'image/jpeg';
     }
   }
 
   Future<List<Prediction>> fetchPredictions(
-      Uint8List imageData, String type) async {
-    final fileName = 'image.${type.split('/').last}';
-    final imageUrl = await uploadImageToFirebase(imageData, fileName);
-
-    // Ensure that the URL is correctly formatted
-    Uri apiUri = Uri.parse(
-        '$baseUrl?api_key=$apiKey&image=${Uri.encodeComponent(imageUrl)}');
-
+      Uint8List imageData, String type, String languageCode) async {
     try {
-      var response = await http.get(apiUri);
+      final response = await _client.functions.invoke(
+        'analyze-cell-image',
+        body: {
+          'imageBase64': base64Encode(imageData),
+          'mimeType': _mimeTypeFor(type),
+          'languageCode': languageCode,
+        },
+      );
 
-      if (response.statusCode == 200) {
-        List<dynamic> predictionsJson =
-            jsonDecode(response.body)['predictions'];
-        return predictionsJson
-            .map((json) => Prediction.fromJson(json))
-            .toList();
-      } else {
-        throw Exception(
-            'Failed to load predictions: Status code ${response.statusCode}');
-      }
-    } catch (e) {
-      throw Exception('Failed to send image to API: $e');
+      final predictionsJson = response.data['predictions'] as List<dynamic>;
+      return predictionsJson
+          .map((json) => Prediction.fromJson(json as Map<String, dynamic>))
+          .toList();
+    } on FunctionException catch (e) {
+      throw Exception(
+          (e.details is Map ? e.details['error'] : null) ?? 'Falha ao consultar a IA (${e.status}).');
     }
   }
 }

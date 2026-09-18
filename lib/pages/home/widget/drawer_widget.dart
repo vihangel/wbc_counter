@@ -3,6 +3,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:in_app_review/in_app_review.dart';
 import 'package:wbc_counter/generated/l10n.dart';
 import 'package:wbc_counter/pages/config/config_page.dart';
+import 'package:wbc_counter/pages/ia_help/ia_help_page.dart';
 import 'package:wbc_counter/pages/local_reports/local_reports_page.dart';
 import 'package:wbc_counter/pages/support_page.dart/support_page.dart';
 
@@ -34,6 +35,18 @@ class DrawerWidget extends StatelessWidget {
               Navigator.of(context).push(
                 MaterialPageRoute(
                   builder: (context) => const LocalReportPage(),
+                ),
+              );
+            },
+          ),
+          ListTile(
+            leading: const Icon(Icons.auto_awesome_outlined),
+            title: Text(S.of(context).aiHelpPage),
+            onTap: () {
+              Navigator.pop(context);
+              Navigator.of(context).push(
+                MaterialPageRoute(
+                  builder: (context) => const AiHelpPage(),
                 ),
               );
             },

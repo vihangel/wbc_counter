@@ -3,10 +3,13 @@ import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:provider/provider.dart';
 import 'package:wbc_counter/core/ad_constants.dart';
-import 'package:wbc_counter/core/env_config.dart';
+import 'package:wbc_counter/core/subscription/credits_status_notifier.dart';
 import 'package:wbc_counter/generated/l10n.dart';
+import 'package:wbc_counter/main.dart';
 import 'package:wbc_counter/pages/ia_help/prediction_result_page.dart';
+import 'package:wbc_counter/pages/subscription/paywall_page.dart';
 import 'package:wbc_counter/repositories/prediction_repository.dart';
 
 class AiHelpPage extends StatefulWidget {
@@ -20,13 +23,20 @@ class AiHelpPageState extends State<AiHelpPage> {
 //    'wbc_dataset/1';
 //  'whitebloodcell-2/2';
   final ImagePicker _picker = ImagePicker();
-  final PredictionRepository repository = PredictionRepository(
-      baseUrl: EnvConfig.roboflowBaseUrl, apiKey: EnvConfig.roboflowApiKey);
+  final PredictionRepository repository = PredictionRepository();
   bool _isLoading = false;
   BannerAd? _bannerAd;
   bool _isBannerAdLoaded = false;
 
   Future<void> _pickImage(ImageSource source) async {
+    final credits = context.read<CreditsStatusNotifier>().status;
+    if (!credits.hasCredits) {
+      Navigator.of(context).push(
+        MaterialPageRoute(builder: (context) => const PaywallPage()),
+      );
+      return;
+    }
+
     setState(() {
       _isLoading = true;
     });
@@ -44,7 +54,8 @@ class AiHelpPageState extends State<AiHelpPage> {
 
   Future<void> _sendImageToAPI(Uint8List imageData, String type) async {
     try {
-      var predictions = await repository.fetchPredictions(imageData, type);
+      var predictions =
+          await repository.fetchPredictions(imageData, type, lang);
       setState(() {
         _isLoading = false;
       });
@@ -154,6 +165,7 @@ class AiHelpPageState extends State<AiHelpPage> {
   }
 
   void loadBannerAd() {
+    if (context.read<CreditsStatusNotifier>().status.isSubscriber) return;
     _bannerAd = BannerAd(
       adUnitId: AdConstants.bannerAdUnitId,
       size: AdSize.banner,
