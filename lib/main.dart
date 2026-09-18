@@ -12,10 +12,12 @@ import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:hive/hive.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:provider/provider.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:wbc_counter/bloc/cell_count/cell_count_bloc.dart';
 import 'package:wbc_counter/bloc/local_reports/local_reports_bloc.dart';
 import 'package:wbc_counter/bloc/theme/theme_bloc.dart';
 import 'package:wbc_counter/core/subscription/credits_status_notifier.dart';
+import 'package:wbc_counter/core/supabase_config.dart';
 import 'package:wbc_counter/db_helper/saved_reports_db/hive_helper_reports.dart';
 import 'package:wbc_counter/firebase_options.dart';
 import 'package:wbc_counter/generated/l10n.dart';
@@ -39,6 +41,11 @@ Future<void> main() async {
   } catch (e) {
     log("Firebase initialization failed: $e");
   }
+
+  await Supabase.initialize(
+    url: SupabaseConfig.url,
+    publishableKey: SupabaseConfig.publishableKey,
+  );
 
   if (!kIsWeb) {
     hiveInitialize();

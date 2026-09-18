@@ -1,12 +1,12 @@
-import 'package:cloud_functions/cloud_functions.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:wbc_counter/models/report_ai_analysis_model.dart';
 
-/// Calls the `analyzeReport` Cloud Function — same server-side pattern as
-/// PredictionRepository (see functions/src/analyzeReport.ts): the Gemini
-/// key, the prompt and the credit check/deduction all live server-side.
+/// Calls the `analyze-report` Supabase Edge Function — same server-side
+/// pattern as PredictionRepository (see
+/// supabase/functions/analyze-report/index.ts): the Gemini key, the
+/// prompt and the credit check/deduction all live server-side.
 class ReportAnalysisRepository {
-  final _functions =
-      FirebaseFunctions.instanceFor(region: 'southamerica-east1');
+  final _client = Supabase.instance.client;
 
   Future<ReportAiAnalysis> analyze({
     required String reportText,
@@ -14,19 +14,21 @@ class ReportAnalysisRepository {
     int? patientAge,
     required String languageCode,
   }) async {
-    final callable = _functions.httpsCallable('analyzeReport');
-
     try {
-      final result = await callable.call<Map<String, dynamic>>({
-        'reportText': reportText,
-        'totalWbcCount': totalWbcCount,
-        if (patientAge != null) 'patientAge': patientAge,
-        'languageCode': languageCode,
-      });
+      final response = await _client.functions.invoke(
+        'analyze-report',
+        body: {
+          'reportText': reportText,
+          'totalWbcCount': totalWbcCount,
+          if (patientAge != null) 'patientAge': patientAge,
+          'languageCode': languageCode,
+        },
+      );
 
-      return ReportAiAnalysis.fromJson(result.data);
-    } on FirebaseFunctionsException catch (e) {
-      throw Exception(e.message ?? 'Falha ao consultar a IA (${e.code}).');
+      return ReportAiAnalysis.fromJson(response.data);
+    } on FunctionException catch (e) {
+      throw Exception(
+          (e.details is Map ? e.details['error'] : null) ?? 'Falha ao consultar a IA (${e.status}).');
     }
   }
 }

@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:wbc_counter/models/credits_status_model.dart';
 import 'package:wbc_counter/repositories/auth_repository.dart';
 import 'package:wbc_counter/repositories/credits_repository.dart';
@@ -19,6 +20,12 @@ class CreditsStatusNotifier extends ChangeNotifier {
 
   Future<void> start() async {
     final uid = await _auth.ensureSignedIn();
+    try {
+      await Supabase.instance.client.functions.invoke('ensure-user');
+    } catch (_) {
+      // Non-fatal: the same bootstrap also happens lazily inside
+      // analyze-cell-image / analyze-report on first use.
+    }
     _subscription = _repository.watch(uid).listen((value) {
       status = value;
       isReady = true;

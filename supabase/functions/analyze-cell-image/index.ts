@@ -1,7 +1,7 @@
-import {onCall, HttpsError} from "firebase-functions/v2/https";
-import {generateJson} from "./lib/gemini";
-import {assertHasCredit, spendCredit, ensureUserDoc} from "./lib/credits";
-import {geminiApiKey} from "./lib/secrets";
+import {corsHeaders, jsonResponse} from "../_shared/cors.ts";
+import {supabaseAdmin, getCallerUid} from "../_shared/supabaseAdmin.ts";
+import {generateJson} from "../_shared/gemini.ts";
+import {assertHasCredit, spendCredit, ensureUser} from "../_shared/credits.ts";
 
 const RESPONSE_SCHEMA = {
   type: "OBJECT",
@@ -34,28 +34,24 @@ const RESPONSE_SCHEMA = {
   required: ["predictions"],
 };
 
-interface AnalyzeCellImageRequest {
-  imageBase64: string;
-  mimeType: string;
-  languageCode: string;
-}
+Deno.serve(async (req) => {
+  if (req.method === "OPTIONS") {
+    return new Response("ok", {headers: corsHeaders});
+  }
 
-export const analyzeCellImage = onCall(
-  {secrets: [geminiApiKey], region: "southamerica-east1"},
-  async (request) => {
-    const uid = request.auth?.uid;
-    if (!uid) {
-      throw new HttpsError("unauthenticated", "Login anônimo necessário.");
-    }
+  const uid = await getCallerUid(req);
+  if (!uid) return jsonResponse({error: "Login anônimo necessário."}, 401);
 
-    const {imageBase64, mimeType, languageCode} =
-      (request.data as AnalyzeCellImageRequest) ?? {};
-    if (!imageBase64 || !mimeType) {
-      throw new HttpsError("invalid-argument", "Imagem ausente.");
-    }
+  const {imageBase64, mimeType, languageCode} = await req.json();
+  if (!imageBase64 || !mimeType) {
+    return jsonResponse({error: "Imagem ausente."}, 400);
+  }
 
-    await ensureUserDoc(uid);
-    await assertHasCredit(uid, "cellIdentification");
+  const db = supabaseAdmin();
+
+  try {
+    await ensureUser(db, uid);
+    await assertHasCredit(db, uid, "cellIdentification");
 
     const prompt =
       "You are a hematology assistant helping a medical professional (or a " +
@@ -69,22 +65,20 @@ export const analyzeCellImage = onCall(
       "cell types it could realistically be confused with by a learner " +
       `(resemblesAlso). Respond in ${languageCode || "pt"}.`;
 
-    let parsed: unknown;
-    try {
-      parsed = await generateJson({
-        apiKey: geminiApiKey.value(),
-        prompt,
-        imageBase64,
-        mimeType,
-        responseSchema: RESPONSE_SCHEMA,
-      });
-    } catch (e) {
-      throw new HttpsError("internal", `Falha ao consultar a IA: ${e}`);
-    }
+    const parsed = await generateJson({
+      apiKey: Deno.env.get("GEMINI_API_KEY")!,
+      prompt,
+      imageBase64,
+      mimeType,
+      responseSchema: RESPONSE_SCHEMA,
+    });
 
     // Only spend the credit once we know Gemini actually answered.
-    await spendCredit(uid, "cellIdentification");
+    await spendCredit(db, uid, "cellIdentification");
 
-    return parsed;
+    return jsonResponse(parsed);
+  } catch (e) {
+    const status = (e as Error).name === "InsufficientCreditError" ? 402 : 500;
+    return jsonResponse({error: (e as Error).message}, status);
   }
-);
+});

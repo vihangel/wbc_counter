@@ -1,18 +1,17 @@
 import 'dart:async';
 import 'dart:io';
 
-import 'package:cloud_functions/cloud_functions.dart';
 import 'package:in_app_purchase/in_app_purchase.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:wbc_counter/core/subscription/subscription_products.dart';
 
-/// Wraps `in_app_purchase` (store purchase flow) + the `validatePurchase`
-/// Cloud Function (server-side receipt verification that actually grants
+/// Wraps `in_app_purchase` (store purchase flow) + the `validate-purchase`
+/// Edge Function (server-side receipt verification that actually grants
 /// the entitlement — the client-side purchase result is never trusted on
-/// its own, see functions/src/validatePurchase.ts).
+/// its own, see supabase/functions/validate-purchase/index.ts).
 class PurchaseRepository {
   final _iap = InAppPurchase.instance;
-  final _functions =
-      FirebaseFunctions.instanceFor(region: 'southamerica-east1');
+  final _client = Supabase.instance.client;
   StreamSubscription<List<PurchaseDetails>>? _subscription;
 
   void Function(String message)? onError;
@@ -72,15 +71,17 @@ class PurchaseRepository {
   }
 
   Future<void> _validate(PurchaseDetails purchase) async {
-    final callable = _functions.httpsCallable('validatePurchase');
     final purchaseIdentifier = Platform.isIOS
         ? purchase.purchaseID
         : purchase.verificationData.serverVerificationData;
 
-    await callable.call<Map<String, dynamic>>({
-      'platform': Platform.isIOS ? 'ios' : 'android',
-      'productId': purchase.productID,
-      'purchaseIdentifier': purchaseIdentifier,
-    });
+    await _client.functions.invoke(
+      'validate-purchase',
+      body: {
+        'platform': Platform.isIOS ? 'ios' : 'android',
+        'productId': purchase.productID,
+        'purchaseIdentifier': purchaseIdentifier,
+      },
+    );
   }
 }

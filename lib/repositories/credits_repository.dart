@@ -1,31 +1,34 @@
 import 'dart:async';
 
-import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:wbc_counter/models/credits_status_model.dart';
 
-/// Reads the live credit/subscription status for the current user.
+/// Reads the live credit/subscription status for the current user via
+/// Supabase Realtime.
 ///
 /// The balance the client sees here is read-only — every write happens
-/// server-side (Cloud Functions), see functions/src/lib/credits.ts. This
-/// class only combines the two documents (`users/{uid}` for the free-trial
-/// balance and `entitlements/{id}` for an active subscription's balance,
-/// see firestore.rules) into a single stream for the UI.
+/// server-side (Edge Functions / the `wbc_spend_credit` Postgres
+/// function), see supabase/functions/_shared/credits.ts and
+/// supabase/migrations/. This class only combines the two tables
+/// (`wbc_user_credits` for the free-trial balance and `wbc_entitlements`
+/// for an active subscription's balance, gated by RLS to the caller's own
+/// rows) into a single stream for the UI.
 class CreditsRepository {
-  final _firestore = FirebaseFirestore.instance;
+  final _client = Supabase.instance.client;
 
   Stream<CreditsStatus> watch(String uid) {
     final controller = StreamController<CreditsStatus>.broadcast();
-    StreamSubscription<DocumentSnapshot<Map<String, dynamic>>>? entitlementSub;
+    StreamSubscription<List<Map<String, dynamic>>>? entitlementSub;
 
-    final userSub = _firestore
-        .collection('users')
-        .doc(uid)
-        .snapshots()
-        .listen((userSnap) {
+    final userSub = _client
+        .from('wbc_user_credits')
+        .stream(primaryKey: ['user_id'])
+        .eq('user_id', uid)
+        .listen((rows) {
       entitlementSub?.cancel();
-      final user = userSnap.data() ?? {};
-      final entitlementId = user['entitlementId'] as String?;
-      final freeCredits = (user['freeCreditsRemaining'] as num?)?.toInt() ?? 0;
+      final user = rows.isNotEmpty ? rows.first : <String, dynamic>{};
+      final entitlementId = user['entitlement_id'] as String?;
+      final freeCredits = (user['free_credits_remaining'] as num?)?.toInt() ?? 0;
 
       if (entitlementId == null) {
         controller.add(CreditsStatus(
@@ -35,21 +38,21 @@ class CreditsRepository {
         return;
       }
 
-      entitlementSub = _firestore
-          .collection('entitlements')
-          .doc(entitlementId)
-          .snapshots()
-          .listen((entSnap) {
-        final ent = entSnap.data();
+      entitlementSub = _client
+          .from('wbc_entitlements')
+          .stream(primaryKey: ['id'])
+          .eq('id', entitlementId)
+          .listen((entRows) {
+        final ent = entRows.isNotEmpty ? entRows.first : null;
         final isActive = ent?['status'] == 'active';
-        final entCredits = (ent?['creditsRemaining'] as num?)?.toInt() ?? 0;
-        final expiresAtTs = ent?['expiresAt'] as Timestamp?;
+        final entCredits = (ent?['credits_remaining'] as num?)?.toInt() ?? 0;
+        final expiresAtRaw = ent?['expires_at'] as String?;
 
         controller.add(CreditsStatus(
           isSubscriber: isActive,
           creditsRemaining: isActive ? entCredits : freeCredits,
-          planProductId: isActive ? (ent?['productId'] as String?) : null,
-          expiresAt: expiresAtTs?.toDate(),
+          planProductId: isActive ? (ent?['product_id'] as String?) : null,
+          expiresAt: expiresAtRaw != null ? DateTime.parse(expiresAtRaw) : null,
         ));
       });
     });

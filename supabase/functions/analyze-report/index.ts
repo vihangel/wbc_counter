@@ -1,7 +1,7 @@
-import {onCall, HttpsError} from "firebase-functions/v2/https";
-import {generateJson} from "./lib/gemini";
-import {assertHasCredit, spendCredit, ensureUserDoc} from "./lib/credits";
-import {geminiApiKey} from "./lib/secrets";
+import {corsHeaders, jsonResponse} from "../_shared/cors.ts";
+import {supabaseAdmin, getCallerUid} from "../_shared/supabaseAdmin.ts";
+import {generateJson} from "../_shared/gemini.ts";
+import {assertHasCredit, spendCredit, ensureUser} from "../_shared/credits.ts";
 
 const RESPONSE_SCHEMA = {
   type: "OBJECT",
@@ -46,29 +46,23 @@ const RESPONSE_SCHEMA = {
   required: ["summary", "possibleFindings", "possibleMisidentifications"],
 };
 
-interface AnalyzeReportRequest {
-  reportText: string;
-  totalWbcCount: number;
-  patientAge?: number;
-  languageCode: string;
-}
+Deno.serve(async (req) => {
+  if (req.method === "OPTIONS") {
+    return new Response("ok", {headers: corsHeaders});
+  }
 
-export const analyzeReport = onCall(
-  {secrets: [geminiApiKey], region: "southamerica-east1"},
-  async (request) => {
-    const uid = request.auth?.uid;
-    if (!uid) {
-      throw new HttpsError("unauthenticated", "Login anônimo necessário.");
-    }
+  const uid = await getCallerUid(req);
+  if (!uid) return jsonResponse({error: "Login anônimo necessário."}, 401);
 
-    const {reportText, totalWbcCount, patientAge, languageCode} =
-      (request.data as AnalyzeReportRequest) ?? {};
-    if (!reportText) {
-      throw new HttpsError("invalid-argument", "Laudo ausente.");
-    }
+  const {reportText, totalWbcCount, patientAge, languageCode} =
+    await req.json();
+  if (!reportText) return jsonResponse({error: "Laudo ausente."}, 400);
 
-    await ensureUserDoc(uid);
-    await assertHasCredit(uid, "reportAnalysis");
+  const db = supabaseAdmin();
+
+  try {
+    await ensureUser(db, uid);
+    await assertHasCredit(db, uid, "reportAnalysis");
 
     const prompt =
       "You are a hematology teaching assistant reviewing a leukogram " +
@@ -87,19 +81,17 @@ export const analyzeReport = onCall(
       "visual feature to double check. If nothing stands out, say so " +
       `plainly instead of inventing findings. Respond in ${languageCode || "pt"}.`;
 
-    let parsed: unknown;
-    try {
-      parsed = await generateJson({
-        apiKey: geminiApiKey.value(),
-        prompt,
-        responseSchema: RESPONSE_SCHEMA,
-      });
-    } catch (e) {
-      throw new HttpsError("internal", `Falha ao consultar a IA: ${e}`);
-    }
+    const parsed = await generateJson({
+      apiKey: Deno.env.get("GEMINI_API_KEY")!,
+      prompt,
+      responseSchema: RESPONSE_SCHEMA,
+    });
 
-    await spendCredit(uid, "reportAnalysis");
+    await spendCredit(db, uid, "reportAnalysis");
 
-    return parsed;
+    return jsonResponse(parsed);
+  } catch (e) {
+    const status = (e as Error).name === "InsufficientCreditError" ? 402 : 500;
+    return jsonResponse({error: (e as Error).message}, status);
   }
-);
+});
