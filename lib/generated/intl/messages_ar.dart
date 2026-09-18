@@ -134,7 +134,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "estomatocitosTitle":
             MessageLookupByLibrary.simpleMessage("الخلايا الفموية"),
         "experimentalFeature": MessageLookupByLibrary.simpleMessage(
-            "هذه الميزة تجريبية وتستخدم واجهة برمجة تطبيقات Roboflow."),
+            "هذه الميزة تجريبية وتستخدم واجهة برمجة تطبيقات Gemini."),
         "explainCount": MessageLookupByLibrary.simpleMessage(
             "هذا مجرد حاسبة، يجب إضافة البيانات وتفسيرها وحسابها بواسطة أخصائي الرعاية الصحية. تحقق هنا"),
         "explainWhySupport": MessageLookupByLibrary.simpleMessage(

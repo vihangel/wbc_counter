@@ -1,37 +1,34 @@
 import 'package:equatable/equatable.dart';
 
 class Prediction extends Equatable {
-  final double x;
-  final double y;
-  final double width;
-  final double height;
-  final double confidence;
   final String className;
-  final int classId;
+  final double confidence;
+  final String description;
+  final String? possibleDeformation;
+  final List<String> resemblesAlso;
 
   const Prediction({
-    required this.x,
-    required this.y,
-    required this.width,
-    required this.height,
-    required this.confidence,
     required this.className,
-    required this.classId,
+    required this.confidence,
+    required this.description,
+    this.possibleDeformation,
+    this.resemblesAlso = const [],
   });
 
   @override
   List<Object?> get props =>
-      [x, y, width, height, confidence, className, classId];
+      [className, confidence, description, possibleDeformation, resemblesAlso];
 
   factory Prediction.fromJson(Map<String, dynamic> json) {
     return Prediction(
-      x: json['x'],
-      y: json['y'],
-      width: json['width'],
-      height: json['height'],
-      confidence: json['confidence'],
-      className: json['class'],
-      classId: json['class_id'],
+      className: json['className'] as String,
+      confidence: (json['confidence'] as num).toDouble(),
+      description: json['description'] as String? ?? '',
+      possibleDeformation: json['possibleDeformation'] as String?,
+      resemblesAlso: (json['resemblesAlso'] as List<dynamic>?)
+              ?.map((e) => e as String)
+              .toList() ??
+          const [],
     );
   }
 }

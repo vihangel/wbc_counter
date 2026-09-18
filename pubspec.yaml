@@ -52,6 +52,10 @@ dependencies:
   image: ^4.5.4
   firebase_storage: ^13.4.6
   google_mobile_ads: ^9.1.0
+  firebase_auth: ^6.2.0
+  cloud_firestore: ^6.1.0
+  cloud_functions: ^6.0.3
+  in_app_purchase: ^3.2.4
 
 dev_dependencies:
   flutter_test:

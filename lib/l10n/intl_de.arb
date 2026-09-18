@@ -135,7 +135,7 @@
     "pilosasTitle": "Hairy-Zellen",
     "myeloblastTitle": "Myeloblasten",
     "bastoneteTitle": "Stabzellen",
-    "experimentalFeature": "Diese Funktion ist experimentell und verwendet die Roboflow API.",
+    "experimentalFeature": "Diese Funktion ist experimentell und verwendet die Gemini API.",
     "dataDisclaimer": "Die bereitgestellten Daten sind nicht absolut oder bestätigend zu betrachten.",
     "uploadFromGallery": "Aus Galerie hochladen",
     "useCamera": "Kamera verwenden",
