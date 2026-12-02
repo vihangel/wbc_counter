@@ -60,13 +60,21 @@ class _ResultsPageState extends State<ResultsPage> {
             ),
             const SizedBox(height: 16),
             Expanded(
-              child: ListView.builder(
-                itemCount: widget.predictions.length,
-                itemBuilder: (context, index) {
-                  return PredictionWidget(
-                      prediction: widget.predictions[index]);
-                },
-              ),
+              child: widget.predictions.isEmpty
+                  ? Center(
+                      child: Text(Localizations.localeOf(context)
+                                  .languageCode ==
+                              'pt'
+                          ? 'Nenhuma célula pôde ser identificada nesta imagem.'
+                          : 'No cells could be identified in this image.'),
+                    )
+                  : ListView.builder(
+                      itemCount: widget.predictions.length,
+                      itemBuilder: (context, index) {
+                        return PredictionWidget(
+                            prediction: widget.predictions[index]);
+                      },
+                    ),
             ),
             ElevatedButton(
               onPressed: () {

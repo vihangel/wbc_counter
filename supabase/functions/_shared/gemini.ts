@@ -1,4 +1,4 @@
-const MODEL = "gemini-2.5-flash";
+const MODEL = Deno.env.get("GEMINI_MODEL") ?? "gemini-3.1-flash-lite";
 
 interface GenerateJsonParams {
   apiKey: string;
@@ -25,6 +25,7 @@ export async function generateJson(params: GenerateJsonParams): Promise<unknown>
     `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`,
     {
       method: "POST",
+      signal: AbortSignal.timeout(30_000),
       headers: {
         "Content-Type": "application/json",
         "x-goog-api-key": params.apiKey,
@@ -40,8 +41,7 @@ export async function generateJson(params: GenerateJsonParams): Promise<unknown>
   );
 
   if (!res.ok) {
-    const body = await res.text();
-    throw new Error(`Gemini API error ${res.status}: ${body}`);
+    throw new Error(`Gemini API error ${res.status}`);
   }
 
   const data = (await res.json()) as {

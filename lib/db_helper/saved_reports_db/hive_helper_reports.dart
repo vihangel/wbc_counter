@@ -1,7 +1,6 @@
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:uuid/uuid.dart';
 import 'package:wbc_counter/models/blood_cells_model.dart';
-import 'package:wbc_counter/models/report_ai_analysis_model.dart';
 import 'package:wbc_counter/models/saved_report_model.dart';
 import 'package:wbc_counter/pages/home/model/report_image_model.dart';
 import 'package:wbc_counter/pages/home/model/total_cells_blood_model.dart';
@@ -14,9 +13,6 @@ class HiveHelper {
     Hive.registerAdapter(TotalCellsBloodAdapter());
     Hive.registerAdapter(BloodCellModelAdapter());
     Hive.registerAdapter(ReportImageModelAdapter());
-    Hive.registerAdapter(PossibleFindingAdapter());
-    Hive.registerAdapter(PossibleMisidentificationAdapter());
-    Hive.registerAdapter(ReportAiAnalysisAdapter());
   }
 
   static Future<void> openBox() async {

@@ -19,22 +19,33 @@ class CreditsStatusNotifier extends ChangeNotifier {
   bool isReady = false;
 
   Future<void> start() async {
-    final uid = await _auth.ensureSignedIn();
     try {
-      await Supabase.instance.client.functions.invoke('ensure-user');
-    } catch (_) {
-      // Non-fatal: the same bootstrap also happens lazily inside
-      // analyze-cell-image / analyze-report on first use.
+      final uid = await _auth.ensureSignedIn();
+      if (_disposed) return;
+      try {
+        await Supabase.instance.client.functions.invoke('ensure-user');
+      } catch (error) {
+        debugPrint('Credit initialization unavailable');
+      }
+      if (_disposed) return;
+      _subscription = _repository.watch(uid).listen((value) {
+        status = value;
+        isReady = true;
+        notifyListeners();
+      }, onError: (Object error) {
+        isReady = false;
+        notifyListeners();
+      });
+    } catch (error) {
+      debugPrint('Credit session unavailable');
     }
-    _subscription = _repository.watch(uid).listen((value) {
-      status = value;
-      isReady = true;
-      notifyListeners();
-    });
   }
+
+  bool _disposed = false;
 
   @override
   void dispose() {
+    _disposed = true;
     _subscription?.cancel();
     super.dispose();
   }

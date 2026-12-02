@@ -37,7 +37,8 @@ export async function upsertEntitlement(
   if (selectError) throw selectError;
 
   if (!existing) {
-    const {error} = await db.from("wbc_entitlements").insert({
+    if (!params.userId) return;
+    const {error} = await db.from("wbc_entitlements").upsert({
       id: params.entitlementId,
       status,
       product_id: params.productId,
@@ -47,7 +48,7 @@ export async function upsertEntitlement(
         : 0,
       credits_reset_at: addOneMonth(new Date()).toISOString(),
       last_validated_at: new Date().toISOString(),
-    });
+    }, {onConflict: "id", ignoreDuplicates: true});
     if (error) throw error;
   } else {
     const {error} = await db

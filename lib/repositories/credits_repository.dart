@@ -25,37 +25,42 @@ class CreditsRepository {
         .stream(primaryKey: ['user_id'])
         .eq('user_id', uid)
         .listen((rows) {
-      entitlementSub?.cancel();
-      final user = rows.isNotEmpty ? rows.first : <String, dynamic>{};
-      final entitlementId = user['entitlement_id'] as String?;
-      final freeCredits = (user['free_credits_remaining'] as num?)?.toInt() ?? 0;
+          entitlementSub?.cancel();
+          final user = rows.isNotEmpty ? rows.first : <String, dynamic>{};
+          final entitlementId = user['entitlement_id'] as String?;
+          final freeCredits =
+              (user['free_credits_remaining'] as num?)?.toInt() ?? 0;
 
-      if (entitlementId == null) {
-        controller.add(CreditsStatus(
-          isSubscriber: false,
-          creditsRemaining: freeCredits,
-        ));
-        return;
-      }
+          if (entitlementId == null) {
+            controller.add(CreditsStatus(
+              isSubscriber: false,
+              creditsRemaining: freeCredits,
+            ));
+            return;
+          }
 
-      entitlementSub = _client
-          .from('wbc_entitlements')
-          .stream(primaryKey: ['id'])
-          .eq('id', entitlementId)
-          .listen((entRows) {
-        final ent = entRows.isNotEmpty ? entRows.first : null;
-        final isActive = ent?['status'] == 'active';
-        final entCredits = (ent?['credits_remaining'] as num?)?.toInt() ?? 0;
-        final expiresAtRaw = ent?['expires_at'] as String?;
+          entitlementSub = _client
+              .from('wbc_entitlements')
+              .stream(primaryKey: ['id'])
+              .eq('id', entitlementId)
+              .listen((entRows) {
+                final ent = entRows.isNotEmpty ? entRows.first : null;
+                final entCredits =
+                    (ent?['credits_remaining'] as num?)?.toInt() ?? 0;
+                final expiresAt =
+                    DateTime.tryParse(ent?['expires_at'] as String? ?? '');
+                final isActive = ent?['status'] == 'active' &&
+                    (expiresAt?.isAfter(DateTime.now()) ?? false);
 
-        controller.add(CreditsStatus(
-          isSubscriber: isActive,
-          creditsRemaining: isActive ? entCredits : freeCredits,
-          planProductId: isActive ? (ent?['product_id'] as String?) : null,
-          expiresAt: expiresAtRaw != null ? DateTime.parse(expiresAtRaw) : null,
-        ));
-      });
-    });
+                controller.add(CreditsStatus(
+                  isSubscriber: isActive,
+                  creditsRemaining: isActive ? entCredits : freeCredits,
+                  planProductId:
+                      isActive ? (ent?['product_id'] as String?) : null,
+                  expiresAt: expiresAt,
+                ));
+              }, onError: controller.addError);
+        }, onError: controller.addError);
 
     controller.onCancel = () {
       userSub.cancel();

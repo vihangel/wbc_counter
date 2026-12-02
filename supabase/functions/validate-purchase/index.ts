@@ -3,6 +3,7 @@ import {supabaseAdmin, getCallerUid} from "../_shared/supabaseAdmin.ts";
 import {fetchAppleSubscription} from "../_shared/appStoreServerApi.ts";
 import {fetchPlaySubscription} from "../_shared/playDeveloperApi.ts";
 import {upsertEntitlement} from "../_shared/entitlements.ts";
+import {ensureUser} from "../_shared/credits.ts";
 import {isKnownProduct} from "../_shared/products.ts";
 
 Deno.serve(async (req) => {
@@ -13,8 +14,11 @@ Deno.serve(async (req) => {
   const uid = await getCallerUid(req);
   if (!uid) return jsonResponse({error: "Login anônimo necessário."}, 401);
 
-  const {platform, productId, purchaseIdentifier} = await req.json();
-  if (!platform || !productId || !purchaseIdentifier) {
+  const {platform, productId, purchaseIdentifier} = await req.json().catch(() => ({})) ?? {};
+  if (req.method !== "POST" || !["ios", "android"].includes(platform) ||
+      typeof productId !== "string" || typeof purchaseIdentifier !== "string" ||
+      !purchaseIdentifier || purchaseIdentifier.length > 2048 ||
+      (platform === "ios" && !/^\d+$/.test(purchaseIdentifier))) {
     return jsonResponse({error: "Dados de compra incompletos."}, 400);
   }
   if (!isKnownProduct(productId)) {
@@ -24,6 +28,7 @@ Deno.serve(async (req) => {
   const db = supabaseAdmin();
 
   try {
+    await ensureUser(db, uid);
     if (platform === "ios") {
       const info = await fetchAppleSubscription(
         {
@@ -35,6 +40,9 @@ Deno.serve(async (req) => {
         purchaseIdentifier
       );
 
+      if (!info.isActive || !isKnownProduct(info.productId)) {
+        return jsonResponse({error: "Assinatura ativa não encontrada."}, 422);
+      }
       await upsertEntitlement(db, {
         userId: uid,
         entitlementId: `ios_${info.originalTransactionId}`,
@@ -50,6 +58,9 @@ Deno.serve(async (req) => {
         purchaseIdentifier
       );
 
+      if (!info.isActive || !isKnownProduct(info.productId)) {
+        return jsonResponse({error: "Assinatura ativa não encontrada."}, 422);
+      }
       await upsertEntitlement(db, {
         userId: uid,
         entitlementId: `android_${info.originalPurchaseToken}`,
@@ -61,6 +72,7 @@ Deno.serve(async (req) => {
 
     return jsonResponse({ok: true});
   } catch (e) {
-    return jsonResponse({error: (e as Error).message}, 500);
+    console.error("Purchase verification failed", (e as Error).name);
+    return jsonResponse({error: "Não foi possível validar a compra."}, 500);
   }
 });

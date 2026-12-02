@@ -29,7 +29,7 @@ async function callTransactionInfo(
   transactionId: string,
   token: string
 ): Promise<{signedTransactionInfo: string} | null> {
-  const res = await fetch(`${baseUrl}/inApps/v1/transactions/${transactionId}`, {
+  const res = await fetch(`${baseUrl}/inApps/v1/transactions/${encodeURIComponent(transactionId)}`, {
     headers: {Authorization: `Bearer ${token}`},
   });
   if (res.status === 404) return null;
@@ -60,21 +60,47 @@ export async function fetchAppleSubscription(
   const token = signAppStoreJwt(creds);
 
   for (const baseUrl of [
-    "https://api.storekit.itunes.apple.com",
-    "https://api.storekit-sandbox.itunes.apple.com",
+    "https://api.storekit.apple.com",
+    "https://api.storekit-sandbox.apple.com",
   ]) {
     const result = await callTransactionInfo(baseUrl, transactionId, token);
     if (!result) continue;
 
     const payload = decodeUnverifiedJwsPayload(result.signedTransactionInfo);
-    const expiresMs = payload.expiresDate as number | undefined;
-    const expiresDate = expiresMs ? new Date(expiresMs) : new Date(0);
+    const originalTransactionId = String(payload.originalTransactionId);
+    if (payload.bundleId !== creds.bundleId || !/^\d+$/.test(originalTransactionId)) {
+      throw new Error("App Store transaction mismatch");
+    }
+
+    const response = await fetch(
+      `${baseUrl}/inApps/v1/subscriptions/${originalTransactionId}`,
+      {headers: {Authorization: `Bearer ${token}`}, signal: AbortSignal.timeout(15_000)},
+    );
+    if (!response.ok) throw new Error(`App Store subscription status ${response.status}`);
+    const body = await response.json() as {
+      data: {lastTransactions: {
+        originalTransactionId: string;
+        status: number;
+        signedTransactionInfo: string;
+        signedRenewalInfo?: string;
+      }[]}[];
+    };
+    const current = body.data.flatMap((group) => group.lastTransactions)
+      .find((item) => item.originalTransactionId === originalTransactionId);
+    if (!current) throw new Error("App Store subscription not found");
+
+    const transaction = decodeUnverifiedJwsPayload(current.signedTransactionInfo);
+    const renewal = current.status === 4 && current.signedRenewalInfo
+      ? decodeUnverifiedJwsPayload(current.signedRenewalInfo)
+      : null;
+    const expiresDate = new Date(Number(renewal?.gracePeriodExpiresDate ?? transaction.expiresDate ?? 0));
 
     return {
-      originalTransactionId: String(payload.originalTransactionId),
-      productId: String(payload.productId),
+      originalTransactionId,
+      productId: String(transaction.productId),
       expiresDate,
-      isActive: expiresDate.getTime() > Date.now(),
+      isActive: (current.status === 1 || current.status === 4) &&
+        expiresDate.getTime() > Date.now(),
     };
   }
 

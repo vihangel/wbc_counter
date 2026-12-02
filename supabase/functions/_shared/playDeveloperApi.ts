@@ -38,15 +38,19 @@ export async function fetchPlaySubscription(
   const expiresDate = lineItem?.expiryTime
     ? new Date(lineItem.expiryTime)
     : new Date(0);
-  const isActive =
+  if (!lineItem?.productId || lineItem.productId !== productId) {
+    throw new Error("Play subscription product mismatch");
+  }
+  const isActive = expiresDate.getTime() > Date.now() && (
     data.subscriptionState === "SUBSCRIPTION_STATE_ACTIVE" ||
-    data.subscriptionState === "SUBSCRIPTION_STATE_IN_GRACE_PERIOD";
+    data.subscriptionState === "SUBSCRIPTION_STATE_IN_GRACE_PERIOD" ||
+    data.subscriptionState === "SUBSCRIPTION_STATE_CANCELED");
 
   return {
     originalPurchaseToken:
       (data as {linkedPurchaseToken?: string}).linkedPurchaseToken ??
       purchaseToken,
-    productId: lineItem?.productId ?? productId,
+    productId: lineItem.productId,
     expiresDate,
     isActive,
   };

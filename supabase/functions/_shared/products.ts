@@ -14,5 +14,5 @@ export function creditsForProduct(productId: string): number {
 }
 
 export function isKnownProduct(productId: string): boolean {
-  return productId in PRODUCT_MONTHLY_CREDITS;
+  return Object.hasOwn(PRODUCT_MONTHLY_CREDITS, productId);
 }

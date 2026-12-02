@@ -66,12 +66,22 @@ class _PaywallPageState extends State<PaywallPage> {
     final product = _products[productId];
     if (product == null) return;
     setState(() => _isBusy = true);
-    await _purchases.buy(product);
+    try {
+      await _purchases.buy(product);
+    } catch (_) {
+      _purchases.onError?.call('Não foi possível iniciar a compra.');
+    }
   }
 
   Future<void> _restore() async {
     setState(() => _isBusy = true);
-    await _purchases.restore();
+    try {
+      await _purchases.restore();
+    } catch (_) {
+      _purchases.onError?.call('Não foi possível restaurar as compras.');
+    } finally {
+      if (mounted) setState(() => _isBusy = false);
+    }
   }
 
   @override
@@ -104,13 +114,15 @@ class _PaywallPageState extends State<PaywallPage> {
                           title: Text(
                               '${credits.creditsRemaining} créditos gratuitos restantes'),
                           subtitle: const Text(
-                              'Assine um plano para ter créditos todo mês'),
+                              'O plano gratuito inclui 3 créditos por mês'),
                         ),
                       ),
                     const SizedBox(height: 16),
+                    if (_products.isEmpty)
+                      const Text('Planos indisponíveis nesta loja no momento.'),
                     _PlanCard(
                       title: 'Plus',
-                      description: '40 análises de IA por mês',
+                      description: '40 créditos por mês, sem anúncios',
                       monthly: _products[SubscriptionProducts.plusMonthly],
                       yearly: _products[SubscriptionProducts.plusYearly],
                       isBusy: _isBusy,
@@ -119,8 +131,7 @@ class _PaywallPageState extends State<PaywallPage> {
                     const SizedBox(height: 12),
                     _PlanCard(
                       title: 'Pro',
-                      description:
-                          '120 análises de IA por mês, sem anúncios',
+                      description: '120 créditos por mês, sem anúncios',
                       monthly: _products[SubscriptionProducts.proMonthly],
                       yearly: _products[SubscriptionProducts.proYearly],
                       isBusy: _isBusy,
@@ -183,8 +194,7 @@ class _PlanCard extends StatelessWidget {
                       child: Text('${monthly!.price}/mês'),
                     ),
                   ),
-                if (monthly != null && yearly != null)
-                  const SizedBox(width: 8),
+                if (monthly != null && yearly != null) const SizedBox(width: 8),
                 if (yearly != null)
                   Expanded(
                     child: ElevatedButton(

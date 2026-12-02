@@ -7,7 +7,13 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 /// survive that via "restore purchases" re-linking by store transaction id
 /// (see supabase/functions/_shared/entitlements.ts and the plan doc).
 class AuthRepository {
-  Future<String> ensureSignedIn() async {
+  static Future<String>? _signIn;
+
+  Future<String> ensureSignedIn() {
+    return _signIn ??= _ensureSignedIn().whenComplete(() => _signIn = null);
+  }
+
+  Future<String> _ensureSignedIn() async {
     final auth = Supabase.instance.client.auth;
     final current = auth.currentUser;
     if (current != null) return current.id;
