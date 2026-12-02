@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 import 'package:wbc_counter/core/ad_constants.dart';
 import 'package:wbc_counter/core/subscription/credits_status_notifier.dart';
 import 'package:wbc_counter/generated/l10n.dart';
-import 'package:wbc_counter/main.dart';
 import 'package:wbc_counter/pages/ia_help/prediction_result_page.dart';
 import 'package:wbc_counter/pages/subscription/paywall_page.dart';
 import 'package:wbc_counter/repositories/prediction_repository.dart';
@@ -34,7 +34,9 @@ class AiHelpPageState extends State<AiHelpPage> {
         imageQuality: 90,
       );
       if (pickedFile == null || !mounted) return;
-      final isPortuguese = Localizations.localeOf(context).languageCode == 'pt';
+      final locale = Intl.getCurrentLocale().replaceAll('_', '-');
+      final languageCode = locale == 'br' ? 'pt-BR' : locale;
+      final isPortuguese = languageCode.split('-').first == 'pt';
       final send = await showDialog<bool>(
         context: context,
         builder: (context) => AlertDialog(
@@ -60,7 +62,7 @@ class AiHelpPageState extends State<AiHelpPage> {
       final bytes = await pickedFile.readAsBytes();
       final extension = pickedFile.name.split('.').last;
       final predictions =
-          await repository.fetchPredictions(bytes, extension, lang);
+          await repository.fetchPredictions(bytes, extension, languageCode);
       if (!mounted) return;
       Navigator.of(context).push(
         MaterialPageRoute(
