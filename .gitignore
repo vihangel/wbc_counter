@@ -51,3 +51,6 @@ app.*.map.json
 # Local Android and Supabase tool state
 /android/.kotlin/
 /supabase/.temp/
+
+# Local release signing material
+/my-release-key.keystore
