@@ -25,7 +25,7 @@ export async function generateJson(params: GenerateJsonParams): Promise<unknown>
     `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`,
     {
       method: "POST",
-      signal: AbortSignal.timeout(30_000),
+      signal: AbortSignal.timeout(50_000),
       headers: {
         "Content-Type": "application/json",
         "x-goog-api-key": params.apiKey,
@@ -41,14 +41,21 @@ export async function generateJson(params: GenerateJsonParams): Promise<unknown>
   );
 
   if (!res.ok) {
+    console.warn("Gemini upstream HTTP status", res.status);
     throw new Error(`Gemini API error ${res.status}`);
   }
 
   const data = (await res.json()) as {
-    candidates?: {content?: {parts?: {text?: string}[]}}[];
+    candidates?: {finishReason?: string; content?: {parts?: {text?: string; thought?: boolean}[]}}[];
+    promptFeedback?: {blockReason?: string};
   };
-  const text = data.candidates?.[0]?.content?.parts?.[0]?.text;
+  const candidate = data.candidates?.[0];
+  const text = candidate?.content?.parts
+    ?.filter((part) => !part.thought)
+    .map((part) => part.text ?? "")
+    .join("");
   if (!text) {
+    console.warn("Gemini response missing text", candidate?.finishReason ?? data.promptFeedback?.blockReason ?? "unknown");
     throw new Error("Gemini response missing text content");
   }
   return JSON.parse(text);
