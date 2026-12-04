@@ -36,14 +36,22 @@ Deno.serve(async (req) => {
     if (!attempt || !/^[0-9a-f-]{36}$/i.test(attempt) ||
         !unit || !/^\d+$/.test(unit) || !transaction ||
         !/^[0-9a-f]{16,128}$/i.test(transaction) || params.get("reward_amount") !== "1") {
+      console.info("WBC reward callback ignored", {
+        hasAttempt: Boolean(attempt),
+        numericAdUnit: Boolean(unit && /^\d+$/.test(unit)),
+        hasTransaction: Boolean(transaction),
+        hexTransaction: Boolean(transaction && /^[0-9a-f]{16,128}$/i.test(transaction)),
+        oneCredit: params.get("reward_amount") === "1",
+      });
       return new Response("ok");
     }
-    const {error} = await supabaseAdmin().rpc("wbc_grant_ad_reward", {
+    const {data, error} = await supabaseAdmin().rpc("wbc_grant_ad_reward", {
       p_attempt_id: attempt,
       p_ad_unit: unit,
       p_transaction_id: transaction,
     });
     if (error) throw error;
+    console.info("WBC reward callback credited", data === true);
     return new Response("ok");
   } catch (error) {
     console.error("WBC reward callback failed", (error as Error).name);
