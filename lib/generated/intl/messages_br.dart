@@ -131,7 +131,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "estomatocitosTitle":
             MessageLookupByLibrary.simpleMessage("Estomatócitos"),
         "experimentalFeature": MessageLookupByLibrary.simpleMessage(
-            "Esta funcionalidade é experimental e está utilizando a API do Roboflow."),
+            "Esta funcionalidade é experimental e está utilizando a API do Gemini."),
         "explainCount": MessageLookupByLibrary.simpleMessage(
             "Essa é apenas uma calculadora, os dados devem ser adicionados, interpretados e calculados por um profissional de saúde. Veja aqui"),
         "explainWhySupport": MessageLookupByLibrary.simpleMessage(

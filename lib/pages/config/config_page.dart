@@ -8,6 +8,7 @@ import 'package:wbc_counter/bloc/theme/theme_bloc.dart';
 import 'package:wbc_counter/generated/l10n.dart';
 import 'package:wbc_counter/models/config_model.dart';
 import 'package:wbc_counter/pages/config/widget/dialog_language_picker.dart';
+import 'package:wbc_counter/pages/subscription/paywall_page.dart';
 
 class ConfigPage extends StatefulWidget {
   const ConfigPage({super.key});
@@ -214,6 +215,17 @@ class ConfigPageState extends State<ConfigPage> {
               trailing: const Icon(Icons.arrow_forward_ios),
               onTap: () {
                 _showDialogPickerCountry();
+              },
+            ),
+
+            ListTile(
+              title: const Text('Minha assinatura'),
+              leading: const Icon(Icons.workspace_premium_outlined),
+              trailing: const Icon(Icons.arrow_forward_ios),
+              onTap: () {
+                Navigator.of(context).push(
+                  MaterialPageRoute(builder: (context) => const PaywallPage()),
+                );
               },
             ),
 

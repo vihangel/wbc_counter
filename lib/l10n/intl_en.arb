@@ -135,7 +135,7 @@
     "pilosasTitle": "Hairys",
     "myeloblastTitle": "Myeloblasts",
     "bastoneteTitle": "Band Cells",
-    "experimentalFeature": "This feature is experimental and is using the Roboflow API.",
+    "experimentalFeature": "This feature is experimental and is using the Gemini API.",
     "dataDisclaimer": "The data provided should not be considered absolute or confirmatory.",
     "uploadFromGallery": "Upload from Gallery",
     "useCamera": "Use Camera",

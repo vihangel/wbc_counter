@@ -135,7 +135,7 @@
     "pilosasTitle": "हेयरिस",
     "myeloblastTitle": "माइलोब्लास्ट्स",
     "bastoneteTitle": "बैंड कोशिकाएं",
-    "experimentalFeature": "यह सुविधा प्रयोगात्मक है और रोबोफ्लो एपीआई का उपयोग कर रही है।",
+    "experimentalFeature": "यह सुविधा प्रयोगात्मक है और Gemini एपीआई का उपयोग कर रही है।",
     "dataDisclaimer": "प्रदान किए गए डेटा को पूर्ण या पुष्टि के रूप में नहीं माना जाना चाहिए।",
     "uploadFromGallery": "गैलरी से अपलोड करें",
     "useCamera": "कैमरा का उपयोग करें",

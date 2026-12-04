@@ -135,7 +135,7 @@
     "pilosasTitle": "เซลล์ขน",
     "myeloblastTitle": "ไมอีโลบลาสต์",
     "bastoneteTitle": "เซลล์แถบ",
-    "experimentalFeature": "คุณสมบัตินี้เป็นการทดลองและใช้ API ของ Roboflow",
+    "experimentalFeature": "คุณสมบัตินี้เป็นการทดลองและใช้ API ของ Gemini",
     "dataDisclaimer": "ข้อมูลที่ให้ไว้ไม่ควรถือเป็นข้อสรุปหรือยืนยัน",
     "uploadFromGallery": "อัปโหลดจากแกลเลอรี",
     "useCamera": "ใช้กล้อง",

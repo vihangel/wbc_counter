@@ -31,16 +31,29 @@ class PredictionWidget extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'Classe: ${prediction.className}',
+            prediction.className,
             style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
           ),
           const SizedBox(height: 5),
           Text(
               'Confiança: ${(prediction.confidence * 100).toStringAsFixed(2)}%'),
           const SizedBox(height: 5),
-          Text('Posição: (${prediction.x}, ${prediction.y})'),
-          const SizedBox(height: 5),
-          Text('Tamanho: ${prediction.width} x ${prediction.height}'),
+          Text(prediction.description),
+          if (prediction.possibleDeformation != null) ...[
+            const SizedBox(height: 8),
+            Text(
+              'Possível deformação: ${prediction.possibleDeformation}',
+              style: const TextStyle(
+                  fontWeight: FontWeight.w600, color: Colors.deepOrange),
+            ),
+          ],
+          if (prediction.resemblesAlso.isNotEmpty) ...[
+            const SizedBox(height: 8),
+            Text(
+              'Pode ser confundida com: ${prediction.resemblesAlso.join(", ")}',
+              style: const TextStyle(fontStyle: FontStyle.italic),
+            ),
+          ],
         ],
       ),
     );

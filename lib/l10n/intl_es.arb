@@ -136,7 +136,7 @@
     "pilosasTitle": "Pilosas",
     "myeloblastTitle": "Mieloblasto",
     "bastoneteTitle": "Band cells",
-    "experimentalFeature": "Esta función es experimental y está utilizando la API de Roboflow.",
+    "experimentalFeature": "Esta función es experimental y está utilizando la API de Gemini.",
     "dataDisclaimer": "Los datos proporcionados no deben considerarse absolutos o confirmatorios.",
     "uploadFromGallery": "Cargar desde la Galería",
     "useCamera": "Usar Cámara",

@@ -6,6 +6,11 @@
 -keep class io.flutter.** { *; }
 -keep class io.flutter.plugins.** { *; }
 
+# Flutter's Play Store deferred components support references Play Core
+# classes that this app doesn't depend on since it doesn't use deferred
+# components; silence R8's missing-class errors for them.
+-dontwarn com.google.android.play.core.**
+
 # Firebase
 -keep class com.google.firebase.** { *; }
 -keep class com.google.android.gms.** { *; }
