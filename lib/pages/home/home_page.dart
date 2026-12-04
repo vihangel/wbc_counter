@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:wbc_counter/repositories/reward_repository.dart';
 import 'package:wbc_counter/bloc/cell_count/cell_count_bloc.dart';
 import 'package:wbc_counter/core/ad_constants.dart';
 import 'package:wbc_counter/core/subscription/credits_status_notifier.dart';
@@ -196,7 +197,8 @@ class _HomePageState extends State<HomePage> {
     );
   }
 
-  void loadBannerAd() {
+  Future<void> loadBannerAd() async {
+    if (!await RewardRepository().canRequestAds() || !mounted) return;
     if (context.read<CreditsStatusNotifier>().status.isSubscriber) return;
     _bannerAd = BannerAd(
       adUnitId: AdConstants.bannerAdUnitId,
@@ -204,6 +206,7 @@ class _HomePageState extends State<HomePage> {
       request: const AdRequest(),
       listener: BannerAdListener(
         onAdLoaded: (Ad ad) {
+          if (!mounted) return;
           setState(() {
             _isBannerAdLoaded = true;
           });

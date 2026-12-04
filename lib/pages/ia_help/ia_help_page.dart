@@ -3,10 +3,12 @@ import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
+import 'package:wbc_counter/repositories/reward_repository.dart';
 import 'package:wbc_counter/core/ad_constants.dart';
 import 'package:wbc_counter/core/subscription/credits_status_notifier.dart';
 import 'package:wbc_counter/generated/l10n.dart';
 import 'package:wbc_counter/pages/ia_help/prediction_result_page.dart';
+import 'package:wbc_counter/pages/ia_help/reward_actions.dart';
 import 'package:wbc_counter/pages/subscription/paywall_page.dart';
 import 'package:wbc_counter/repositories/prediction_repository.dart';
 
@@ -104,9 +106,7 @@ class AiHelpPageState extends State<AiHelpPage> {
       ),
       body: Padding(
         padding: const EdgeInsets.all(16.0),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          mainAxisAlignment: MainAxisAlignment.start,
+        child: ListView(
           children: <Widget>[
             if (_isBannerAdLoaded)
               SizedBox(
@@ -144,6 +144,11 @@ class AiHelpPageState extends State<AiHelpPage> {
               ),
             ),
             if (_isLoading) const Center(child: CircularProgressIndicator()),
+            const SizedBox(height: 16),
+            RewardActions(
+              isPortuguese:
+                  RegExp(r'^(pt|br)([_-]|$)').hasMatch(Intl.getCurrentLocale()),
+            ),
           ],
         ),
       ),
@@ -172,7 +177,8 @@ class AiHelpPageState extends State<AiHelpPage> {
     );
   }
 
-  void loadBannerAd() {
+  Future<void> loadBannerAd() async {
+    if (!await RewardRepository().canRequestAds() || !mounted) return;
     if (context.read<CreditsStatusNotifier>().status.isSubscriber) return;
     _bannerAd = BannerAd(
       adUnitId: AdConstants.bannerAdUnitId,

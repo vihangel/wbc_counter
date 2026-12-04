@@ -29,7 +29,8 @@ class CreditsRepository {
           final user = rows.isNotEmpty ? rows.first : <String, dynamic>{};
           final entitlementId = user['entitlement_id'] as String?;
           final freeCredits =
-              (user['free_credits_remaining'] as num?)?.toInt() ?? 0;
+              ((user['free_credits_remaining'] as num?)?.toInt() ?? 0) +
+                  ((user['bonus_credits_remaining'] as num?)?.toInt() ?? 0);
 
           if (entitlementId == null) {
             controller.add(CreditsStatus(
@@ -54,7 +55,7 @@ class CreditsRepository {
 
                 controller.add(CreditsStatus(
                   isSubscriber: isActive,
-                  creditsRemaining: isActive ? entCredits : freeCredits,
+                  creditsRemaining: (isActive ? entCredits : 0) + freeCredits,
                   planProductId:
                       isActive ? (ent?['product_id'] as String?) : null,
                   expiresAt: expiresAt,
