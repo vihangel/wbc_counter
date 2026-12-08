@@ -21,7 +21,7 @@
     "calculate": "Calculate",
     "msg_confirmCalculateCells": "You have added {totalQuantity} cells",
     "sub_msg_confirmCalculateCells": "Do you want to continue adding or generating the report?",
-    "msg_confirmClearAllValues": "Do you want to continue adding or generating the report?",
+    "msg_confirmClearAllValues": "Are you sure you want to clear all counts?",
     "savedReports": "Saved Reports",
     "about": "About",
     "support": "Support",
@@ -198,5 +198,113 @@
     "flowerCellsDescription": "They have an irregular, convoluted nucleus, with a flower-like appearance.\nSome show evident nucleoli.\nFound in adult T-cell leukemia/lymphoma, associated with the HTLV-1 virus.",
     "pleomorphicLymphocytes": "Pleomorphic lymphocytes",
     "pleomorphicLymphocytesDescription": "They show variation in size, shape, and nucleus-cytoplasm ratio.\nThe chromatin is less condensed and they can resemble blasts.\nCommon in non-Hodgkin lymphomas, atypical CLL, and prolymphocytic leukemia.",
-    "cytoplasmicInclusionsTitle": "Cytoplasmic Inclusions"
+    "cytoplasmicInclusionsTitle": "Cytoplasmic Inclusions",
+    "sendImageTitle": "Send image to Gemini?",
+    "sendImageDisclosure": "The image will be sent to Google Gemini for educational analysis. Use only photos without information that identifies patients.",
+    "sendReportTitle": "Send report to Gemini?",
+    "sendReportDisclosure": "The cell counts and the age you entered will be sent to Google Gemini for educational analysis. Name and notes are not sent.",
+    "sendToAi": "Send",
+    "noCellsIdentified": "No cells could be identified in this image.",
+    "aiAnalysisFailed": "Could not complete the AI analysis. Try again.",
+    "predictionConfidence": "Confidence: {value}",
+    "@predictionConfidence": {
+        "placeholders": {
+            "value": {
+                "type": "String"
+            }
+        }
+    },
+    "predictionDeformation": "Possible deformation: {value}",
+    "@predictionDeformation": {
+        "placeholders": {
+            "value": {
+                "type": "String"
+            }
+        }
+    },
+    "predictionResembles": "May be mistaken for: {value}",
+    "@predictionResembles": {
+        "placeholders": {
+            "value": {
+                "type": "String"
+            }
+        }
+    },
+    "creditAdded": "1 credit added.",
+    "creditPending": "Your credit will appear after AdMob confirms the reward.",
+    "rewardLimit": "Video limit reached. Try again later.",
+    "rewardUnavailable": "No video is available right now.",
+    "supportIdCopied": "Support ID copied.",
+    "supportIdCopyFailed": "Could not copy your support ID.",
+    "availableCredits": "Available credits: {count}",
+    "@availableCredits": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "watchForCredit": "Watch a video and earn 1 credit",
+    "rewardDailyLimit": "Up to 2 credits per day (UTC).",
+    "adPrivacy": "Ad privacy",
+    "copySupportId": "Copy support ID",
+    "analyzing": "Analyzing…",
+    "analyzeWithAi": "Analyze with AI",
+    "beforeLeaving": "Before you leave",
+    "saveReportQuestion": "Do you want to save the report?",
+    "aiAnalysis": "AI analysis",
+    "possibleFindings": "Possible findings",
+    "possibleCellConfusions": "Cells that may be confused",
+    "aiEducationalDisclaimer": "AI analysis is for educational use and does not replace a professional report.",
+    "mySubscription": "My subscription",
+    "subscriptionConfirmed": "Subscription confirmed!",
+    "plansLoadFailed": "Could not load subscription plans.",
+    "purchaseFailed": "Could not complete the purchase.",
+    "restorePurchasesFailed": "Could not restore purchases.",
+    "freePlanAllowance": "The free plan includes 3 credits per month.",
+    "plansUnavailable": "Plans are currently unavailable in this store.",
+    "restorePurchases": "Restore purchases",
+    "privacyPolicyLabel": "Privacy policy",
+    "termsOfUse": "Terms of use",
+    "activePlan": "Active plan: {value}",
+    "@activePlan": {
+        "placeholders": {
+            "value": {
+                "type": "String"
+            }
+        }
+    },
+    "freeCreditsRemaining": "Free credits remaining: {count}",
+    "@freeCreditsRemaining": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "planAllowance": "{count} credits per month, no ads",
+    "@planAllowance": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "monthlyPrice": "{value}/month",
+    "@monthlyPrice": {
+        "placeholders": {
+            "value": {
+                "type": "String"
+            }
+        }
+    },
+    "yearlyPrice": "{value}/year",
+    "@yearlyPrice": {
+        "placeholders": {
+            "value": {
+                "type": "String"
+            }
+        }
+    },
+    "subscriptionDisclosure": "Each photo analysis uses 1 credit and each report analysis uses 2. The subscription renews automatically at the same price until you cancel. Cancel in your store account at least 24 hours before renewal."
 }

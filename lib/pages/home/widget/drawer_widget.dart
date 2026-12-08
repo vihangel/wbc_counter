@@ -8,8 +8,7 @@ import 'package:wbc_counter/pages/local_reports/local_reports_page.dart';
 import 'package:wbc_counter/pages/support_page.dart/support_page.dart';
 
 class DrawerWidget extends StatelessWidget {
-  final VoidCallback refresh;
-  const DrawerWidget({super.key, required this.refresh});
+  const DrawerWidget({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -79,13 +78,11 @@ class DrawerWidget extends StatelessWidget {
               title: Text(S.of(context).settings),
               onTap: () {
                 Navigator.pop(context);
-                Navigator.of(context)
-                    .push(
-                      MaterialPageRoute(
-                        builder: (context) => const ConfigPage(),
-                      ),
-                    )
-                    .then((value) => refresh());
+                Navigator.of(context).push(
+                  MaterialPageRoute(
+                    builder: (context) => const ConfigPage(),
+                  ),
+                );
               },
             ),
           ),

@@ -20,8 +20,26 @@ typedef String MessageIfAbsent(String messageStr, List<dynamic> args);
 class MessageLookup extends MessageLookupByLibrary {
   String get localeName => 'de';
 
-  static String m0(totalQuantity) =>
+  static String m0(value) => "Aktives Abo: ${value}";
+
+  static String m1(count) => "Verfügbares Guthaben: ${count}";
+
+  static String m2(count) => "Verbleibende kostenlose Guthabenpunkte: ${count}";
+
+  static String m3(value) => "${value}/Monat";
+
+  static String m4(totalQuantity) =>
       "Sie haben ${totalQuantity} Zellen hinzugefügt";
+
+  static String m5(count) => "${count} Guthabenpunkte pro Monat, ohne Werbung";
+
+  static String m6(value) => "Konfidenz: ${value}";
+
+  static String m7(value) => "Mögliche Formveränderung: ${value}";
+
+  static String m8(value) => "Kann verwechselt werden mit: ${value}";
+
+  static String m9(value) => "${value}/Jahr";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -31,12 +49,20 @@ class MessageLookup extends MessageLookupByLibrary {
         "about": MessageLookupByLibrary.simpleMessage("Über"),
         "acantocitosTitle":
             MessageLookupByLibrary.simpleMessage("Akanthozyten"),
+        "activePlan": m0,
+        "adPrivacy":
+            MessageLookupByLibrary.simpleMessage("Datenschutz für Werbung"),
         "add": MessageLookupByLibrary.simpleMessage("Hinzufügen"),
         "addImages": MessageLookupByLibrary.simpleMessage("Bilder hinzufügen"),
         "addNewAlertThreshold": MessageLookupByLibrary.simpleMessage(
             "Neuen Schwellenwert hinzufügen"),
         "age": MessageLookupByLibrary.simpleMessage("Alter"),
-        "aiHelpPage": MessageLookupByLibrary.simpleMessage("KI-Hilfeseite"),
+        "aiAnalysis": MessageLookupByLibrary.simpleMessage("KI-Analyse"),
+        "aiAnalysisFailed": MessageLookupByLibrary.simpleMessage(
+            "Die KI-Analyse konnte nicht abgeschlossen werden. Versuche es erneut."),
+        "aiEducationalDisclaimer": MessageLookupByLibrary.simpleMessage(
+            "Die KI-Analyse dient Lernzwecken und ersetzt keinen fachlichen Befund."),
+        "aiHelpPage": MessageLookupByLibrary.simpleMessage("KI-Zellanalyse"),
         "alertThresholds":
             MessageLookupByLibrary.simpleMessage("Benachrichtigungszähler"),
         "alertToCount": MessageLookupByLibrary.simpleMessage(
@@ -44,12 +70,16 @@ class MessageLookup extends MessageLookupByLibrary {
         "alvoTitle": MessageLookupByLibrary.simpleMessage("Target-Zellen"),
         "analysisResults":
             MessageLookupByLibrary.simpleMessage("Analyseergebnisse"),
+        "analyzeWithAi":
+            MessageLookupByLibrary.simpleMessage("Mit KI analysieren"),
+        "analyzing": MessageLookupByLibrary.simpleMessage("Analyse läuft…"),
         "appEvaluation": MessageLookupByLibrary.simpleMessage("App-Bewertung"),
         "arabic": MessageLookupByLibrary.simpleMessage("Arabisch"),
         "atypicalLymphocytes":
             MessageLookupByLibrary.simpleMessage("Atypische Lymphozyten"),
         "atypicalLymphocytesDescription": MessageLookupByLibrary.simpleMessage(
             "Sie umfassen reaktive, neoplastische oder unbestimmte Malignitätsformen.\nSie weisen morphologische Veränderungen auf, die nicht in typische Muster passen und in Größe, Form und Kern-Zytoplasma-Verhältnis variieren können.\nSie werden bei Verdacht auf intensive immunologische Aktivierung, beginnende klonale Proliferation oder mögliche neoplastische Transformation berichtet.\nSie sollten mit Vorsicht interpretiert und mit klinischen und Laborbefunden korreliert werden."),
+        "availableCredits": m1,
         "backToMenu": MessageLookupByLibrary.simpleMessage("Zurück zum Menü"),
         "basophilsDescription": MessageLookupByLibrary.simpleMessage(
             "Basophile haben einen zweilappigen Kern, der durch die dichten Granula schwer zu erkennen ist. Das Zytoplasma ist dunkelblau bis schwarz durch basophile Granula. Sie sind ähnlich groß wie Neutrophile und Eosinophile. Sie haben dichte Granula, die die Sicht auf den Kern verdecken. Sie sind an schweren allergischen Reaktionen und Immunantworten beteiligt."),
@@ -89,8 +119,14 @@ class MessageLookup extends MessageLookupByLibrary {
         "contraidasTitle":
             MessageLookupByLibrary.simpleMessage("Kontrahierte Zellen"),
         "coordinate": MessageLookupByLibrary.simpleMessage("Koordinate"),
+        "copySupportId":
+            MessageLookupByLibrary.simpleMessage("Support-ID kopieren"),
         "couldNotLaunch":
             MessageLookupByLibrary.simpleMessage("Konnte nicht starten"),
+        "creditAdded": MessageLookupByLibrary.simpleMessage(
+            "1 Guthabenpunkt hinzugefügt."),
+        "creditPending": MessageLookupByLibrary.simpleMessage(
+            "Der Guthabenpunkt erscheint nach der Bestätigung durch AdMob."),
         "cristaishTitle":
             MessageLookupByLibrary.simpleMessage("Hämoglobinkristalle"),
         "cytoplasmicInclusionsTitle": MessageLookupByLibrary.simpleMessage(
@@ -148,6 +184,9 @@ class MessageLookup extends MessageLookupByLibrary {
         "flowerCellsDescription": MessageLookupByLibrary.simpleMessage(
             "Sie haben einen unregelmäßigen, gewundenen Kern mit einem blumenähnlichen Aussehen.\nEinige zeigen deutliche Nukleoli.\nGefunden bei adulter T-Zell-Leukämie/Lymphom, assoziiert mit dem HTLV-1-Virus."),
         "foicesTitle": MessageLookupByLibrary.simpleMessage("Sichelzellen"),
+        "freeCreditsRemaining": m2,
+        "freePlanAllowance": MessageLookupByLibrary.simpleMessage(
+            "Der kostenlose Tarif enthält 3 Guthabenpunkte pro Monat."),
         "french": MessageLookupByLibrary.simpleMessage("Französisch"),
         "german": MessageLookupByLibrary.simpleMessage("Deutsch"),
         "hairyCells": MessageLookupByLibrary.simpleMessage("Haarzellen"),
@@ -214,6 +253,7 @@ class MessageLookup extends MessageLookupByLibrary {
             "Zytoplasmatische Granula: Haben normalerweise keine sichtbaren Granula."),
         "monocytesTopic5": MessageLookupByLibrary.simpleMessage(
             "Mobilität und Aktivität: Sie sind beweglich und differenzieren sich zu Makrophagen, wenn sie ins Gewebe wandern."),
+        "monthlyPrice": m3,
         "mordidasTitle": MessageLookupByLibrary.simpleMessage("Bisszellen"),
         "moreExamples":
             MessageLookupByLibrary.simpleMessage("Weitere Beispiele"),
@@ -222,11 +262,12 @@ class MessageLookup extends MessageLookupByLibrary {
             "Plasmazellen, die sphärische Einschlüsse im Zytoplasma enthalten (Vesikel gefüllt mit Immunglobulinen).\nSie treten bei reaktiver Plasmozytose, multiplem Myelom und großen B-Zell-Lymphomen auf."),
         "msg_agreeing": MessageLookupByLibrary.simpleMessage(
             "Ihr Bericht wurde erfolgreich gespeichert!"),
-        "msg_confirmCalculateCells": m0,
+        "msg_confirmCalculateCells": m4,
         "msg_confirmClearAllValues": MessageLookupByLibrary.simpleMessage(
-            "Möchten Sie weiter hinzufügen oder den Bericht erstellen?"),
+            "Möchtest du wirklich alle Zählwerte löschen?"),
         "msg_reportDeleted":
             MessageLookupByLibrary.simpleMessage("Bericht gelöscht!"),
+        "mySubscription": MessageLookupByLibrary.simpleMessage("Mein Abo"),
         "myeloblastTitle": MessageLookupByLibrary.simpleMessage("Myeloblasten"),
         "neoplasticClonalLymphocytes": MessageLookupByLibrary.simpleMessage(
             "Neoplastische (klonale) Lymphozyten"),
@@ -247,6 +288,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "neutrophilsTopic5": MessageLookupByLibrary.simpleMessage(
             "Mobilität und Aktivität: Neutrophile sind sehr beweglich und phagozytieren Bakterien."),
         "no": MessageLookupByLibrary.simpleMessage("Nein"),
+        "noCellsIdentified": MessageLookupByLibrary.simpleMessage(
+            "Auf diesem Bild konnten keine Zellen bestimmt werden."),
         "noCoordinates":
             MessageLookupByLibrary.simpleMessage("Keine Koordinaten"),
         "noName": MessageLookupByLibrary.simpleMessage("Kein Name"),
@@ -262,6 +305,11 @@ class MessageLookup extends MessageLookupByLibrary {
         "patientName": MessageLookupByLibrary.simpleMessage("Patientenname"),
         "pilosasTitle": MessageLookupByLibrary.simpleMessage("Hairy-Zellen"),
         "pixKey": MessageLookupByLibrary.simpleMessage("Pix-Schlüssel"),
+        "planAllowance": m5,
+        "plansLoadFailed": MessageLookupByLibrary.simpleMessage(
+            "Die Abos konnten nicht geladen werden."),
+        "plansUnavailable": MessageLookupByLibrary.simpleMessage(
+            "In diesem Store sind derzeit keine Abos verfügbar."),
         "plasmaCells": MessageLookupByLibrary.simpleMessage("Plasmazellen"),
         "plasmaCellsDescription": MessageLookupByLibrary.simpleMessage(
             "Zellen, die von differenzierten B-Lymphozyten abstammen.\nSie haben einen exzentrischen Kern, “Radspeichen”-Chromatin und stark basophiles Zytoplasma mit einem perinukleären Halo (Golgi-Komplex).\nSie kommen nicht im normalen peripheren Blut vor.\nSie können bei multiplem Myelom, chronischen Entzündungen oder nach Freisetzung von IL-6 auftreten."),
@@ -273,8 +321,19 @@ class MessageLookup extends MessageLookupByLibrary {
         "ponteadoTitle":
             MessageLookupByLibrary.simpleMessage("Basophile Tüpfelung"),
         "portuguese": MessageLookupByLibrary.simpleMessage("Portugiesisch"),
+        "possibleCellConfusions": MessageLookupByLibrary.simpleMessage(
+            "Verwechslungsgefahr bei Zellen"),
+        "possibleFindings":
+            MessageLookupByLibrary.simpleMessage("Mögliche Befunde"),
+        "predictionConfidence": m6,
+        "predictionDeformation": m7,
+        "predictionResembles": m8,
+        "privacyPolicyLabel":
+            MessageLookupByLibrary.simpleMessage("Datenschutzerklärung"),
         "promielocitosTitle":
             MessageLookupByLibrary.simpleMessage("Promyelozyten"),
+        "purchaseFailed": MessageLookupByLibrary.simpleMessage(
+            "Der Kauf konnte nicht abgeschlossen werden."),
         "quantity": MessageLookupByLibrary.simpleMessage("Menge"),
         "rateUs": MessageLookupByLibrary.simpleMessage("Bewerten Sie uns"),
         "reactiveOrActivatedLymphocytes": MessageLookupByLibrary.simpleMessage(
@@ -289,17 +348,38 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Bericht gespeichert"),
         "resetConfiguration":
             MessageLookupByLibrary.simpleMessage("Konfiguration zurücksetzen"),
+        "restorePurchases":
+            MessageLookupByLibrary.simpleMessage("Käufe wiederherstellen"),
+        "restorePurchasesFailed": MessageLookupByLibrary.simpleMessage(
+            "Käufe konnten nicht wiederhergestellt werden."),
         "reticulocitosTitle":
             MessageLookupByLibrary.simpleMessage("Retikulozyten"),
+        "rewardDailyLimit": MessageLookupByLibrary.simpleMessage(
+            "Bis zu 2 Guthabenpunkte pro Tag (UTC)."),
+        "rewardLimit": MessageLookupByLibrary.simpleMessage(
+            "Videolimit erreicht. Versuche es später erneut."),
+        "rewardUnavailable": MessageLookupByLibrary.simpleMessage(
+            "Derzeit ist kein Video verfügbar."),
         "save": MessageLookupByLibrary.simpleMessage("Speichern"),
         "saveReport": MessageLookupByLibrary.simpleMessage(
             "Möchten Sie den Bericht speichern?"),
+        "saveReportQuestion": MessageLookupByLibrary.simpleMessage(
+            "Möchtest du den Befund speichern?"),
         "savedReports":
             MessageLookupByLibrary.simpleMessage("Gespeicherte Berichte"),
         "search": MessageLookupByLibrary.simpleMessage("Suchen"),
         "seeReports": MessageLookupByLibrary.simpleMessage("Berichte ansehen"),
         "selectLanguage":
             MessageLookupByLibrary.simpleMessage("Sprache auswählen"),
+        "sendImageDisclosure": MessageLookupByLibrary.simpleMessage(
+            "Das Bild wird zu Lernzwecken an Google Gemini gesendet. Verwende nur Fotos ohne Angaben, die Rückschlüsse auf Patientinnen und Patienten zulassen."),
+        "sendImageTitle":
+            MessageLookupByLibrary.simpleMessage("Bild an Gemini senden?"),
+        "sendReportDisclosure": MessageLookupByLibrary.simpleMessage(
+            "Die Zellzahlen und das eingegebene Alter werden zu Lernzwecken an Google Gemini gesendet. Name und Anmerkungen werden nicht übermittelt."),
+        "sendReportTitle":
+            MessageLookupByLibrary.simpleMessage("Befund an Gemini senden?"),
+        "sendToAi": MessageLookupByLibrary.simpleMessage("Senden"),
         "settings": MessageLookupByLibrary.simpleMessage("Einstellungen"),
         "shapeCells": MessageLookupByLibrary.simpleMessage("Formzellen"),
         "shareReport": MessageLookupByLibrary.simpleMessage("Bericht teilen"),
@@ -307,13 +387,23 @@ class MessageLookup extends MessageLookupByLibrary {
         "spanish": MessageLookupByLibrary.simpleMessage("Spanisch"),
         "sub_msg_confirmCalculateCells": MessageLookupByLibrary.simpleMessage(
             "Möchten Sie weiter hinzufügen oder den Bericht erstellen?"),
+        "subscriptionConfirmed":
+            MessageLookupByLibrary.simpleMessage("Abo bestätigt!"),
+        "subscriptionDisclosure": MessageLookupByLibrary.simpleMessage(
+            "Eine Fotoanalyse kostet 1 Guthabenpunkt, eine Befundanalyse 2. Das Abo verlängert sich automatisch zum gleichen Preis, bis du es kündigst. Kündige spätestens 24 Stunden vor der Verlängerung in deinem Store-Konto."),
         "subtypesAndVariations": MessageLookupByLibrary.simpleMessage(
             "Subtypen und morphologische Variationen"),
         "support": MessageLookupByLibrary.simpleMessage("Unterstützen"),
+        "supportIdCopied":
+            MessageLookupByLibrary.simpleMessage("Support-ID kopiert."),
+        "supportIdCopyFailed": MessageLookupByLibrary.simpleMessage(
+            "Die Support-ID konnte nicht kopiert werden."),
         "supportOurProject": MessageLookupByLibrary.simpleMessage(
             "Unterstützen Sie unser Projekt"),
         "tagalog": MessageLookupByLibrary.simpleMessage("Tagalog"),
         "takePhoto": MessageLookupByLibrary.simpleMessage("Foto aufnehmen"),
+        "termsOfUse":
+            MessageLookupByLibrary.simpleMessage("Nutzungsbedingungen"),
         "thai": MessageLookupByLibrary.simpleMessage("Thailändisch"),
         "thanks": MessageLookupByLibrary.simpleMessage("Dankesnachricht"),
         "thanksMessage": MessageLookupByLibrary.simpleMessage(
@@ -331,9 +421,12 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Villi-Lymphozyten"),
         "villousLymphocytesDescription": MessageLookupByLibrary.simpleMessage(
             "Reif und klein, mit einem ovalen Kern und kompaktiertem Chromatin.\nDas Zytoplasma ist leicht basophil und weist an einem oder beiden Enden Villi auf.\nAssoziiert mit dem splenischen Marginalzonen-Lymphom."),
+        "watchForCredit": MessageLookupByLibrary.simpleMessage(
+            "Video ansehen und 1 Guthabenpunkt erhalten"),
         "whiteCells": MessageLookupByLibrary.simpleMessage("Weiße Zellen"),
         "whySupport":
             MessageLookupByLibrary.simpleMessage("Warum unterstützen?"),
+        "yearlyPrice": m9,
         "yes": MessageLookupByLibrary.simpleMessage("Ja")
       };
 }

@@ -20,7 +20,25 @@ typedef String MessageIfAbsent(String messageStr, List<dynamic> args);
 class MessageLookup extends MessageLookupByLibrary {
   String get localeName => 'th';
 
-  static String m0(totalQuantity) => "คุณได้เพิ่มเซลล์ ${totalQuantity} เซลล์";
+  static String m0(value) => "แผนที่ใช้อยู่: ${value}";
+
+  static String m1(count) => "เครดิตที่ใช้ได้: ${count}";
+
+  static String m2(count) => "เครดิตฟรีที่เหลือ: ${count}";
+
+  static String m3(value) => "${value}/เดือน";
+
+  static String m4(totalQuantity) => "คุณได้เพิ่มเซลล์ ${totalQuantity} เซลล์";
+
+  static String m5(count) => "${count} เครดิตต่อเดือน ไม่มีโฆษณา";
+
+  static String m6(value) => "ความมั่นใจ: ${value}";
+
+  static String m7(value) => "รูปร่างผิดปกติที่อาจพบ: ${value}";
+
+  static String m8(value) => "อาจสับสนกับ: ${value}";
+
+  static String m9(value) => "${value}/ปี";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -28,11 +46,20 @@ class MessageLookup extends MessageLookupByLibrary {
         "abnormalCells": MessageLookupByLibrary.simpleMessage("เซลล์ผิดปกติ"),
         "about": MessageLookupByLibrary.simpleMessage("เกี่ยวกับ"),
         "acantocitosTitle": MessageLookupByLibrary.simpleMessage("อะคันทอไซต์"),
+        "activePlan": m0,
+        "adPrivacy":
+            MessageLookupByLibrary.simpleMessage("ความเป็นส่วนตัวของโฆษณา"),
         "add": MessageLookupByLibrary.simpleMessage("เพิ่ม"),
         "addImages": MessageLookupByLibrary.simpleMessage("เพิ่มรูปภาพ"),
         "addNewAlertThreshold":
             MessageLookupByLibrary.simpleMessage("เพิ่มเกณฑ์การแจ้งเตือนใหม่"),
         "age": MessageLookupByLibrary.simpleMessage("อายุ"),
+        "aiAnalysis":
+            MessageLookupByLibrary.simpleMessage("การวิเคราะห์ด้วย AI"),
+        "aiAnalysisFailed": MessageLookupByLibrary.simpleMessage(
+            "วิเคราะห์ด้วย AI ไม่สำเร็จ โปรดลองอีกครั้ง"),
+        "aiEducationalDisclaimer": MessageLookupByLibrary.simpleMessage(
+            "การวิเคราะห์ด้วย AI มีไว้เพื่อการเรียนรู้และไม่ทดแทนรายงานของผู้เชี่ยวชาญ"),
         "aiHelpPage": MessageLookupByLibrary.simpleMessage("หน้าช่วยเหลือ AI"),
         "alertThresholds":
             MessageLookupByLibrary.simpleMessage("แจ้งเตือนเมื่อถึงจำนวน"),
@@ -41,12 +68,16 @@ class MessageLookup extends MessageLookupByLibrary {
         "alvoTitle": MessageLookupByLibrary.simpleMessage("เซลล์เป้าหมาย"),
         "analysisResults":
             MessageLookupByLibrary.simpleMessage("ผลการวิเคราะห์"),
+        "analyzeWithAi":
+            MessageLookupByLibrary.simpleMessage("วิเคราะห์ด้วย AI"),
+        "analyzing": MessageLookupByLibrary.simpleMessage("กำลังวิเคราะห์…"),
         "appEvaluation": MessageLookupByLibrary.simpleMessage("การประเมินแอป"),
         "arabic": MessageLookupByLibrary.simpleMessage("อาหรับ"),
         "atypicalLymphocytes": MessageLookupByLibrary.simpleMessage(
             "ลิมโฟไซต์ผิดปกติ (Atypical lymphocytes)"),
         "atypicalLymphocytesDescription": MessageLookupByLibrary.simpleMessage(
             "ครอบคลุมทั้งเซลล์ที่ถูกกระตุ้น เซลล์ร้าย หรือเซลล์ที่มีแนวโน้มจะเป็นมะเร็งแต่ยังไม่ชัดเจน\nมีการเปลี่ยนแปลงทางสัณฐานวิทยาที่ไม่เข้ากับรูปแบบปกติ อาจแตกต่างกันในด้านขนาด รูปร่าง และอัตราส่วนของนิวเคลียสต่อไซโทพลาซึม\nรายงานเมื่อสงสัยว่ามีการกระตุ้นทางภูมิคุ้มกันอย่างรุนแรง การเพิ่มจำนวนของเซลล์โคลนในระยะเริ่มต้น หรือการเปลี่ยนแปลงไปเป็นเซลล์มะเร็ง\nควรตีความด้วยความระมัดระวังและสัมพันธ์กับผลการตรวจทางคลินิกและห้องปฏิบัติการ"),
+        "availableCredits": m1,
         "backToMenu": MessageLookupByLibrary.simpleMessage("กลับไปที่เมนู"),
         "basophilsDescription": MessageLookupByLibrary.simpleMessage(
             "เบโซฟิลมีนิวเคลียสที่แบ่งเป็นสองส่วน แต่ยากที่จะเห็นเนื่องจากเม็ดที่หนาแน่น ไซโตพลาสซึมเป็นสีน้ำเงินเข้มถึงดำเนื่องจากเม็ดเบโซฟิลิก พวกมันมีขนาดใกล้เคียงกับนิวโทรฟิลและอีโอซิโนฟิล พวกมันมีเม็ดที่หนาแน่น ซึ่งทำให้มองเห็นนิวเคลียสได้ยาก พวกมันมีส่วนร่วมในการตอบสนองภูมิแพ้รุนแรงและการตอบสนองภูมิคุ้มกัน"),
@@ -82,8 +113,14 @@ class MessageLookup extends MessageLookupByLibrary {
         "continu": MessageLookupByLibrary.simpleMessage("ดำเนินการต่อ"),
         "contraidasTitle": MessageLookupByLibrary.simpleMessage("เซลล์หดตัว"),
         "coordinate": MessageLookupByLibrary.simpleMessage("พิกัด"),
+        "copySupportId":
+            MessageLookupByLibrary.simpleMessage("คัดลอกรหัสฝ่ายสนับสนุน"),
         "couldNotLaunch":
             MessageLookupByLibrary.simpleMessage("ไม่สามารถเปิดได้"),
+        "creditAdded":
+            MessageLookupByLibrary.simpleMessage("เพิ่ม 1 เครดิตแล้ว"),
+        "creditPending": MessageLookupByLibrary.simpleMessage(
+            "เครดิตจะแสดงหลังจาก AdMob ยืนยันรางวัล"),
         "cristaishTitle":
             MessageLookupByLibrary.simpleMessage("ผลึกฮีโมโกลบิน"),
         "cytoplasmicInclusionsTitle":
@@ -139,6 +176,9 @@ class MessageLookup extends MessageLookupByLibrary {
         "flowerCellsDescription": MessageLookupByLibrary.simpleMessage(
             "มีนิวเคลียสที่ไม่สม่ำเสมอ บิดเบี้ยว มีลักษณะคล้ายดอกไม้\nบางเซลล์มีนิวคลีโอลัสที่เห็นได้ชัด\nพบในมะเร็งเม็ดเลือดขาว/มะเร็งต่อมน้ำเหลืองชนิดทีเซลล์ในผู้ใหญ่ ซึ่งเกี่ยวข้องกับเชื้อไวรัส HTLV-1"),
         "foicesTitle": MessageLookupByLibrary.simpleMessage("เซลล์เคียว"),
+        "freeCreditsRemaining": m2,
+        "freePlanAllowance":
+            MessageLookupByLibrary.simpleMessage("แผนฟรีมี 3 เครดิตต่อเดือน"),
         "french": MessageLookupByLibrary.simpleMessage("ฝรั่งเศส"),
         "german": MessageLookupByLibrary.simpleMessage("เยอรมัน"),
         "hairyCells":
@@ -205,6 +245,7 @@ class MessageLookup extends MessageLookupByLibrary {
             "เม็ดไซโตพลาสซึม: โดยทั่วไปไม่มีเม็ดที่มองเห็นได้"),
         "monocytesTopic5": MessageLookupByLibrary.simpleMessage(
             "การเคลื่อนที่และกิจกรรม: พวกมันเคลื่อนที่ได้และเปลี่ยนเป็นมาโครฟาจเมื่อเคลื่อนที่ไปยังเนื้อเยื่อ"),
+        "monthlyPrice": m3,
         "mordidasTitle": MessageLookupByLibrary.simpleMessage("เซลล์กัด"),
         "moreExamples":
             MessageLookupByLibrary.simpleMessage("ตัวอย่างเพิ่มเติม"),
@@ -214,11 +255,13 @@ class MessageLookup extends MessageLookupByLibrary {
             "พลาสมาเซลล์ที่มีอินคลูชันทรงกลมในไซโทพลาซึม (เวสิเคิลที่เต็มไปด้วยอิมมูโนโกลบูลิน)\nพบในภาวะพลาสมาเซลล์เพิ่มขึ้นจากการตอบสนอง, มัลติเพิลมัยอีโลมา และมะเร็งต่อมน้ำเหลืองชนิดบีเซลล์ขนาดใหญ่"),
         "msg_agreeing": MessageLookupByLibrary.simpleMessage(
             "รายงานของคุณถูกบันทึกเรียบร้อยแล้ว!"),
-        "msg_confirmCalculateCells": m0,
+        "msg_confirmCalculateCells": m4,
         "msg_confirmClearAllValues": MessageLookupByLibrary.simpleMessage(
-            "คุณต้องการดำเนินการต่อหรือสร้างรายงาน?"),
+            "คุณแน่ใจหรือไม่ว่าต้องการล้างค่าการนับทั้งหมด"),
         "msg_reportDeleted":
             MessageLookupByLibrary.simpleMessage("ลบรายงานแล้ว!"),
+        "mySubscription":
+            MessageLookupByLibrary.simpleMessage("การสมัครสมาชิกของฉัน"),
         "myeloblastTitle": MessageLookupByLibrary.simpleMessage("ไมอีโลบลาสต์"),
         "neoplasticClonalLymphocytes": MessageLookupByLibrary.simpleMessage(
             "ลิมโฟไซต์ชนิดร้าย (Neoplastic lymphocytes)"),
@@ -239,6 +282,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "neutrophilsTopic5": MessageLookupByLibrary.simpleMessage(
             "การเคลื่อนที่และกิจกรรม: นิวโทรฟิลเคลื่อนที่ได้สูงและกลืนกินแบคทีเรีย"),
         "no": MessageLookupByLibrary.simpleMessage("ไม่"),
+        "noCellsIdentified": MessageLookupByLibrary.simpleMessage(
+            "ไม่สามารถระบุเซลล์ในภาพนี้ได้"),
         "noCoordinates": MessageLookupByLibrary.simpleMessage("ไม่มีพิกัด"),
         "noName": MessageLookupByLibrary.simpleMessage("ไม่มีชื่อ"),
         "noReportsSaved":
@@ -252,6 +297,11 @@ class MessageLookup extends MessageLookupByLibrary {
         "patientName": MessageLookupByLibrary.simpleMessage("ชื่อผู้ป่วย"),
         "pilosasTitle": MessageLookupByLibrary.simpleMessage("เซลล์ขน"),
         "pixKey": MessageLookupByLibrary.simpleMessage("คีย์ Pix"),
+        "planAllowance": m5,
+        "plansLoadFailed": MessageLookupByLibrary.simpleMessage(
+            "โหลดแผนการสมัครสมาชิกไม่สำเร็จ"),
+        "plansUnavailable": MessageLookupByLibrary.simpleMessage(
+            "ขณะนี้ไม่มีแผนให้สมัครในร้านค้านี้"),
         "plasmaCells":
             MessageLookupByLibrary.simpleMessage("พลาสมาเซลล์ (Plasma cells)"),
         "plasmaCellsDescription": MessageLookupByLibrary.simpleMessage(
@@ -264,8 +314,19 @@ class MessageLookup extends MessageLookupByLibrary {
         "ponteadoTitle":
             MessageLookupByLibrary.simpleMessage("การย้อมสีบาโซฟิลิก"),
         "portuguese": MessageLookupByLibrary.simpleMessage("โปรตุเกส"),
+        "possibleCellConfusions":
+            MessageLookupByLibrary.simpleMessage("เซลล์ที่อาจสับสนกัน"),
+        "possibleFindings":
+            MessageLookupByLibrary.simpleMessage("สิ่งที่อาจตรวจพบ"),
+        "predictionConfidence": m6,
+        "predictionDeformation": m7,
+        "predictionResembles": m8,
+        "privacyPolicyLabel":
+            MessageLookupByLibrary.simpleMessage("นโยบายความเป็นส่วนตัว"),
         "promielocitosTitle":
             MessageLookupByLibrary.simpleMessage("โปรมีโลไซต์"),
+        "purchaseFailed":
+            MessageLookupByLibrary.simpleMessage("ดำเนินการซื้อไม่สำเร็จ"),
         "quantity": MessageLookupByLibrary.simpleMessage("ปริมาณ"),
         "rateUs": MessageLookupByLibrary.simpleMessage("ให้คะแนนเรา"),
         "reactiveOrActivatedLymphocytes": MessageLookupByLibrary.simpleMessage(
@@ -279,16 +340,37 @@ class MessageLookup extends MessageLookupByLibrary {
         "reportSaved": MessageLookupByLibrary.simpleMessage("บันทึกรายงานแล้ว"),
         "resetConfiguration":
             MessageLookupByLibrary.simpleMessage("รีเซ็ตการตั้งค่า"),
+        "restorePurchases":
+            MessageLookupByLibrary.simpleMessage("กู้คืนรายการซื้อ"),
+        "restorePurchasesFailed":
+            MessageLookupByLibrary.simpleMessage("กู้คืนรายการซื้อไม่สำเร็จ"),
         "reticulocitosTitle":
             MessageLookupByLibrary.simpleMessage("เรติคูโลไซต์"),
+        "rewardDailyLimit":
+            MessageLookupByLibrary.simpleMessage("สูงสุด 2 เครดิตต่อวัน (UTC)"),
+        "rewardLimit": MessageLookupByLibrary.simpleMessage(
+            "ถึงขีดจำกัดการดูวิดีโอแล้ว โปรดลองใหม่ภายหลัง"),
+        "rewardUnavailable":
+            MessageLookupByLibrary.simpleMessage("ขณะนี้ไม่มีวิดีโอให้ดู"),
         "save": MessageLookupByLibrary.simpleMessage("บันทึก"),
         "saveReport": MessageLookupByLibrary.simpleMessage(
             "คุณต้องการบันทึกรายงานหรือไม่?"),
+        "saveReportQuestion":
+            MessageLookupByLibrary.simpleMessage("ต้องการบันทึกรายงานหรือไม่"),
         "savedReports":
             MessageLookupByLibrary.simpleMessage("รายงานที่บันทึกไว้"),
         "search": MessageLookupByLibrary.simpleMessage("ค้นหา"),
         "seeReports": MessageLookupByLibrary.simpleMessage("ดูรายงาน"),
         "selectLanguage": MessageLookupByLibrary.simpleMessage("เลือกภาษา"),
+        "sendImageDisclosure": MessageLookupByLibrary.simpleMessage(
+            "ระบบจะส่งภาพไปยัง Google Gemini เพื่อวิเคราะห์เพื่อการเรียนรู้ โปรดใช้เฉพาะภาพที่ไม่มีข้อมูลระบุตัวผู้ป่วย"),
+        "sendImageTitle":
+            MessageLookupByLibrary.simpleMessage("ส่งภาพไปยัง Gemini หรือไม่"),
+        "sendReportDisclosure": MessageLookupByLibrary.simpleMessage(
+            "ระบบจะส่งจำนวนเซลล์และอายุที่กรอกไปยัง Google Gemini เพื่อวิเคราะห์เพื่อการเรียนรู้ โดยไม่ส่งชื่อและหมายเหตุ"),
+        "sendReportTitle": MessageLookupByLibrary.simpleMessage(
+            "ส่งรายงานไปยัง Gemini หรือไม่"),
+        "sendToAi": MessageLookupByLibrary.simpleMessage("ส่ง"),
         "settings": MessageLookupByLibrary.simpleMessage("การตั้งค่า"),
         "shapeCells": MessageLookupByLibrary.simpleMessage("รูปร่างเซลล์"),
         "shareReport": MessageLookupByLibrary.simpleMessage("แชร์รายงาน"),
@@ -296,13 +378,22 @@ class MessageLookup extends MessageLookupByLibrary {
         "spanish": MessageLookupByLibrary.simpleMessage("สเปน"),
         "sub_msg_confirmCalculateCells": MessageLookupByLibrary.simpleMessage(
             "คุณต้องการดำเนินการต่อหรือสร้างรายงาน?"),
+        "subscriptionConfirmed":
+            MessageLookupByLibrary.simpleMessage("ยืนยันการสมัครสมาชิกแล้ว"),
+        "subscriptionDisclosure": MessageLookupByLibrary.simpleMessage(
+            "การวิเคราะห์ภาพใช้ 1 เครดิตและการวิเคราะห์รายงานใช้ 2 เครดิต การสมัครจะต่ออายุอัตโนมัติในราคาเดิมจนกว่าจะยกเลิก ยกเลิกในบัญชีร้านค้าอย่างน้อย 24 ชั่วโมงก่อนต่ออายุ"),
         "subtypesAndVariations": MessageLookupByLibrary.simpleMessage(
             "ชนิดย่อยและการเปลี่ยนแปลงทางสัณฐานวิทยา"),
         "support": MessageLookupByLibrary.simpleMessage("สนับสนุน"),
+        "supportIdCopied":
+            MessageLookupByLibrary.simpleMessage("คัดลอกรหัสฝ่ายสนับสนุนแล้ว"),
+        "supportIdCopyFailed": MessageLookupByLibrary.simpleMessage(
+            "คัดลอกรหัสฝ่ายสนับสนุนไม่สำเร็จ"),
         "supportOurProject":
             MessageLookupByLibrary.simpleMessage("สนับสนุนโครงการของเรา"),
         "tagalog": MessageLookupByLibrary.simpleMessage("ตากาล็อก"),
         "takePhoto": MessageLookupByLibrary.simpleMessage("ถ่ายรูป"),
+        "termsOfUse": MessageLookupByLibrary.simpleMessage("ข้อกำหนดการใช้งาน"),
         "thai": MessageLookupByLibrary.simpleMessage("ไทย"),
         "thanks": MessageLookupByLibrary.simpleMessage("ข้อความขอบคุณ"),
         "thanksMessage": MessageLookupByLibrary.simpleMessage(
@@ -320,9 +411,12 @@ class MessageLookup extends MessageLookupByLibrary {
             "ลิมโฟไซต์ชนิดมีซี่ (Villous lymphocytes)"),
         "villousLymphocytesDescription": MessageLookupByLibrary.simpleMessage(
             "เซลล์เจริญเต็มที่และมีขนาดเล็ก มีนิวเคลียสรูปไข่และโครมาตินจับตัวกันแน่น\nไซโทพลาซึมติดสีน้ำเงินเล็กน้อยและมีซี่ยื่นออกมาที่ปลายด้านหนึ่งหรือทั้งสองด้าน\nเกี่ยวข้องกับมะเร็งต่อมน้ำเหลืองชนิดมาร์จินัลโซนของม้าม"),
+        "watchForCredit":
+            MessageLookupByLibrary.simpleMessage("ดูวิดีโอเพื่อรับ 1 เครดิต"),
         "whiteCells": MessageLookupByLibrary.simpleMessage("เซลล์ขาว"),
         "whySupport":
             MessageLookupByLibrary.simpleMessage("ทำไมต้องสนับสนุนเรา?"),
+        "yearlyPrice": m9,
         "yes": MessageLookupByLibrary.simpleMessage("ใช่")
       };
 }

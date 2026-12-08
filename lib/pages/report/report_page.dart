@@ -61,10 +61,16 @@ class ReportPageState extends State<ReportPage> {
   Widget build(BuildContext context) {
     int totalQuantity = widget.report.bloodCells?.totalWbcCount ?? 0;
 
-    Map<String, double> wbcPercentages = {};
+    final titles = TotalCellsBlood.localizedTitles(S.of(context));
+    final chartPercentages = <String, double>{};
     widget.report.bloodCells?.countCells.forEach((BloodCellModel cell) {
       final percentage = (cell.quantity / totalQuantity) * 100;
-      wbcPercentages[cell.name] = percentage.isNaN ? 0 : percentage;
+      final label = titles[cell.name] ?? cell.title;
+      chartPercentages.update(
+        label,
+        (previous) => previous + (percentage.isNaN ? 0 : percentage),
+        ifAbsent: () => percentage.isNaN ? 0 : percentage,
+      );
     });
 
     return PopScope(
@@ -188,7 +194,7 @@ class ReportPageState extends State<ReportPage> {
                             fontWeight: FontWeight.normal,
                           ),
                         ),
-                        dataMap: wbcPercentages,
+                        dataMap: chartPercentages,
                         colorList: const [
                           Colors.deepPurple,
                           Color.fromARGB(255, 58, 137, 183),
@@ -236,8 +242,8 @@ class ReportPageState extends State<ReportPage> {
                                   )
                                 : const Icon(Icons.auto_awesome),
                             label: Text(_isAnalyzing
-                                ? 'Analisando...'
-                                : 'Analisar com IA'),
+                                ? S.of(context).analyzing
+                                : S.of(context).analyzeWithAi),
                           ),
                         ),
                       if (_aiAnalysisError != null)
@@ -283,8 +289,11 @@ class ReportPageState extends State<ReportPage> {
                               '${S.of(context).total}: $totalQuantity\n\n';
                           for (var entry
                               in widget.report.bloodCells!.allCells) {
+                            final percent = totalQuantity == 0
+                                ? 0.0
+                                : entry.quantity * 100 / totalQuantity;
                             reportText +=
-                                '${entry.title}: ${entry.quantity} (${wbcPercentages[entry.name]!.toStringAsFixed(2)}%)\n';
+                                '${titles[entry.name] ?? entry.title}: ${entry.quantity} (${_formatPercent(context, percent)})\n';
                           }
                           SharePlus.instance.share(
                             ShareParams(text: reportText),
@@ -326,7 +335,14 @@ class ReportPageState extends State<ReportPage> {
     );
   }
 
+  String _formatPercent(BuildContext context, double percent) =>
+      NumberFormat.decimalPercentPattern(
+        locale: Localizations.localeOf(context).toLanguageTag(),
+        decimalDigits: 2,
+      ).format(percent / 100);
+
   List<DataRow> generateDataRows(TotalCellsBlood report, BuildContext context) {
+    final titles = TotalCellsBlood.localizedTitles(S.of(context));
     final allCells = report.allCells;
     final int totalQuantity = report.totalWbcCount;
 
@@ -335,9 +351,9 @@ class ReportPageState extends State<ReportPage> {
       percentage = percentage.isNaN ? 0 : percentage;
       return DataRow(
         cells: [
-          DataCell(Text(cell.title)),
+          DataCell(Text(titles[cell.name] ?? cell.title)),
           DataCell(Text('${cell.quantity}')),
-          DataCell(Text('${percentage.toStringAsFixed(2)}%')),
+          DataCell(Text(_formatPercent(context, percentage))),
         ],
       );
     }).toList();
@@ -361,18 +377,12 @@ class ReportPageState extends State<ReportPage> {
   }
 
   Future<void> _analyzeWithAi() async {
-    final locale = Intl.getCurrentLocale().replaceAll('_', '-');
-    final languageCode = locale == 'br' ? 'pt-BR' : locale;
-    final isPortuguese = languageCode.split('-').first == 'pt';
+    final languageCode = Localizations.localeOf(context).toLanguageTag();
     final send = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: Text(isPortuguese
-            ? 'Enviar laudo ao Gemini?'
-            : 'Send report to Gemini?'),
-        content: Text(isPortuguese
-            ? 'A contagem de células e a idade informada serão enviadas ao Google Gemini para análise educacional. O nome e as observações não são enviados.'
-            : 'The cell counts and the age you entered will be sent to Google Gemini for educational analysis. Name and notes are not sent.'),
+        title: Text(S.of(context).sendReportTitle),
+        content: Text(S.of(context).sendReportDisclosure),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
@@ -380,7 +390,7 @@ class ReportPageState extends State<ReportPage> {
           ),
           FilledButton(
             onPressed: () => Navigator.pop(context, true),
-            child: Text(isPortuguese ? 'Enviar' : 'Send'),
+            child: Text(S.of(context).sendToAi),
           ),
         ],
       ),
@@ -393,8 +403,13 @@ class ReportPageState extends State<ReportPage> {
     });
 
     try {
+      final cells = widget.report.bloodCells!;
+      final titles = TotalCellsBlood.localizedTitles(S.of(context));
       final analysis = await _reportAnalysisRepository.analyze(
-        reportText: widget.report.bloodCells!.reportText,
+        reportText: cells.allCells
+            .map((cell) =>
+                '${titles[cell.name] ?? cell.title}: ${cell.quantity}')
+            .join('\n'),
         totalWbcCount: widget.report.bloodCells!.totalWbcCount,
         patientAge: int.tryParse(_ageController.text),
         languageCode: languageCode,
@@ -406,7 +421,10 @@ class ReportPageState extends State<ReportPage> {
         MaterialPageRoute(builder: (context) => const PaywallPage()),
       );
     } catch (e) {
-      if (mounted) setState(() => _aiAnalysisError = e.toString());
+      debugPrint(e.toString());
+      if (mounted) {
+        setState(() => _aiAnalysisError = S.of(context).aiAnalysisFailed);
+      }
     } finally {
       if (mounted) setState(() => _isAnalyzing = false);
     }
@@ -464,20 +482,20 @@ class ReportPageState extends State<ReportPage> {
         context: context,
         builder: (BuildContext context) {
           return AlertDialog(
-            title: const Text('Antes de sair'),
-            content: const Text('Deseja salvar o relatório?'),
+            title: Text(S.of(context).beforeLeaving),
+            content: Text(S.of(context).saveReportQuestion),
             actions: [
               TextButton(
                 onPressed: () {
                   Navigator.of(context).pop();
                 },
-                child: const Text('Não'),
+                child: Text(S.of(context).no),
               ),
               TextButton(
                 onPressed: () {
                   _saveReport();
                 },
-                child: const Text('Sim'),
+                child: Text(S.of(context).yes),
               ),
             ],
           );

@@ -25,6 +25,7 @@ class CellTypeExpansionTileWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final titles = TotalCellsBlood.localizedTitles(S.of(context));
     return ExpansionTile(
       initiallyExpanded: true,
       title: Text(
@@ -40,7 +41,7 @@ class CellTypeExpansionTileWidget extends StatelessWidget {
           crossAxisAlignment: WrapCrossAlignment.center,
           children: cells.map((cell) {
             return WBCQuantityWidget(
-              name: cell.title,
+              name: titles[cell.name] ?? cell.title,
               quantity: cell.quantity,
               imagePath: cell.imagePath ?? '',
               isAdicionarMode: isAddMode,

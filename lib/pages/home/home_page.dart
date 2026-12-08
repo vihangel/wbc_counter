@@ -3,7 +3,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 import 'package:wbc_counter/repositories/reward_repository.dart';
 import 'package:wbc_counter/bloc/cell_count/cell_count_bloc.dart';
 import 'package:wbc_counter/core/ad_constants.dart';
@@ -45,25 +44,16 @@ class _HomePageState extends State<HomePage> {
         .add(WbcQuantitiesChangeEvent(name: wbcName, quantity: newQuantity));
   }
 
-  late SharedPreferences prefs;
-
   @override
   void initState() {
     super.initState();
     loadBannerAd();
-    loadConfigs();
   }
 
   @override
   void dispose() {
     _bannerAd?.dispose();
     super.dispose();
-  }
-
-  Future<void> loadConfigs() async {
-    prefs = await SharedPreferences.getInstance();
-    S.load(
-        Locale.fromSubtags(languageCode: prefs.getString('language') ?? 'en'));
   }
 
   @override
@@ -73,10 +63,7 @@ class _HomePageState extends State<HomePage> {
       extendBody: true,
       resizeToAvoidBottomInset: true,
       appBar: AppBarWidget(scaffoldKey: _scaffoldKey),
-      drawer: DrawerWidget(
-          refresh: () => setState(() {
-                context.read<CellCountBloc>().add(CellCountResetEvent());
-              })),
+      drawer: const DrawerWidget(),
       body: SafeArea(
         child: Column(
           children: [

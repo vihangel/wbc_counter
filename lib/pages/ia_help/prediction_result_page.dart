@@ -63,11 +63,7 @@ class _ResultsPageState extends State<ResultsPage> {
             Expanded(
               child: widget.predictions.isEmpty
                   ? Center(
-                      child: Text(Localizations.localeOf(context)
-                                  .languageCode ==
-                              'pt'
-                          ? 'Nenhuma célula pôde ser identificada nesta imagem.'
-                          : 'No cells could be identified in this image.'),
+                      child: Text(S.of(context).noCellsIdentified),
                     )
                   : ListView.builder(
                       itemCount: widget.predictions.length,

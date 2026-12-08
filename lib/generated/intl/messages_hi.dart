@@ -20,7 +20,25 @@ typedef String MessageIfAbsent(String messageStr, List<dynamic> args);
 class MessageLookup extends MessageLookupByLibrary {
   String get localeName => 'hi';
 
-  static String m0(totalQuantity) => "आपने ${totalQuantity} कोशिकाएं जोड़ी हैं";
+  static String m0(value) => "सक्रिय योजना: ${value}";
+
+  static String m1(count) => "उपलब्ध क्रेडिट: ${count}";
+
+  static String m2(count) => "बाकी मुफ़्त क्रेडिट: ${count}";
+
+  static String m3(value) => "${value}/माह";
+
+  static String m4(totalQuantity) => "आपने ${totalQuantity} कोशिकाएं जोड़ी हैं";
+
+  static String m5(count) => "हर महीने ${count} क्रेडिट, विज्ञापन नहीं";
+
+  static String m6(value) => "विश्वास स्तर: ${value}";
+
+  static String m7(value) => "संभावित आकार विकृति: ${value}";
+
+  static String m8(value) => "इससे भ्रम हो सकता है: ${value}";
+
+  static String m9(value) => "${value}/वर्ष";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -30,11 +48,18 @@ class MessageLookup extends MessageLookupByLibrary {
         "about": MessageLookupByLibrary.simpleMessage("के बारे में"),
         "acantocitosTitle":
             MessageLookupByLibrary.simpleMessage("अकैंथोसाइट्स"),
+        "activePlan": m0,
+        "adPrivacy": MessageLookupByLibrary.simpleMessage("विज्ञापन गोपनीयता"),
         "add": MessageLookupByLibrary.simpleMessage("जोड़ें"),
         "addImages": MessageLookupByLibrary.simpleMessage("छवियां जोड़ें"),
         "addNewAlertThreshold":
             MessageLookupByLibrary.simpleMessage("नई सूचना सीमा जोड़ें"),
         "age": MessageLookupByLibrary.simpleMessage("आयु"),
+        "aiAnalysis": MessageLookupByLibrary.simpleMessage("एआई विश्लेषण"),
+        "aiAnalysisFailed": MessageLookupByLibrary.simpleMessage(
+            "एआई विश्लेषण पूरा नहीं हो सका। फिर से कोशिश करें।"),
+        "aiEducationalDisclaimer": MessageLookupByLibrary.simpleMessage(
+            "एआई विश्लेषण सीखने के लिए है और विशेषज्ञ की रिपोर्ट की जगह नहीं लेता।"),
         "aiHelpPage": MessageLookupByLibrary.simpleMessage("एआई सहायता पृष्ठ"),
         "alertThresholds": MessageLookupByLibrary.simpleMessage("सूचना सीमा"),
         "alertToCount": MessageLookupByLibrary.simpleMessage(
@@ -42,12 +67,16 @@ class MessageLookup extends MessageLookupByLibrary {
         "alvoTitle": MessageLookupByLibrary.simpleMessage("टारगेट कोशिकाएं"),
         "analysisResults":
             MessageLookupByLibrary.simpleMessage("विश्लेषण परिणाम"),
+        "analyzeWithAi":
+            MessageLookupByLibrary.simpleMessage("एआई से विश्लेषण करें"),
+        "analyzing": MessageLookupByLibrary.simpleMessage("विश्लेषण जारी है…"),
         "appEvaluation": MessageLookupByLibrary.simpleMessage("ऐप मूल्यांकन"),
         "arabic": MessageLookupByLibrary.simpleMessage("अरबी"),
         "atypicalLymphocytes":
             MessageLookupByLibrary.simpleMessage("असामान्य लिम्फोसाइट्स"),
         "atypicalLymphocytesDescription": MessageLookupByLibrary.simpleMessage(
             "इनमें प्रतिक्रियाशील, नियोप्लास्टिक या अनिश्चित घातक रूप शामिल हैं।\nये रूपात्मक परिवर्तन प्रस्तुत करते हैं जो विशिष्ट पैटर्न में फिट नहीं होते हैं, और आकार, आकार और नाभिक-साइटोप्लाज्म अनुपात में भिन्न हो सकते हैं।\nइनकी सूचना तब दी जाती है जब तीव्र प्रतिरक्षा सक्रियण, प्रारंभिक क्लोनल प्रसार या संभावित नियोप्लास्टिक परिवर्तन का संदेह होता है।\nइनकी सावधानी से व्याख्या की जानी चाहिए और नैदानिक ​​और प्रयोगशाला निष्कर्षों के साथ सहसंबद्ध किया जाना चाहिए।"),
+        "availableCredits": m1,
         "backToMenu": MessageLookupByLibrary.simpleMessage("मेनू पर वापस जाएं"),
         "basophilsDescription": MessageLookupByLibrary.simpleMessage(
             "बेसोफिल्स में द्विखंडित नाभिक होता है, लेकिन घने ग्रैन्यूल्स के कारण इसे पहचानना मुश्किल हो सकता है। साइटोप्लाज्म गहरे नीले से काले रंग का होता है क्योंकि इसमें बेसोफिलिक ग्रैन्यूल्स होते हैं। वे आकार में न्यूट्रोफिल्स और एओसिनोफिल्स के समान होते हैं। उनके पास घने ग्रैन्यूल्स होते हैं, जो नाभिक को देखने में बाधा डालते हैं। वे गंभीर एलर्जी प्रतिक्रियाओं और प्रतिरक्षा प्रतिक्रियाओं में शामिल होते हैं।"),
@@ -63,7 +92,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "basophilsTopic5": MessageLookupByLibrary.simpleMessage(
             "गतिशीलता और गतिविधि: वे गंभीर एलर्जी प्रतिक्रियाओं और प्रतिरक्षा प्रतिक्रियाओं में शामिल होते हैं।"),
         "bastoneteTitle": MessageLookupByLibrary.simpleMessage("बैंड कोशिकाएं"),
-        "beforeLeaving": MessageLookupByLibrary.simpleMessage("छोड़ने से पहले"),
+        "beforeLeaving":
+            MessageLookupByLibrary.simpleMessage("बाहर जाने से पहले"),
         "blastTitle": MessageLookupByLibrary.simpleMessage("ब्लास्ट्स"),
         "bolhaTitle": MessageLookupByLibrary.simpleMessage("ब्लिस्टर कोशिकाएं"),
         "buyMeACoffe":
@@ -86,8 +116,14 @@ class MessageLookup extends MessageLookupByLibrary {
         "contraidasTitle":
             MessageLookupByLibrary.simpleMessage("संविदा कोशिकाएं"),
         "coordinate": MessageLookupByLibrary.simpleMessage("समन्वय"),
+        "copySupportId":
+            MessageLookupByLibrary.simpleMessage("सहायता आईडी कॉपी करें"),
         "couldNotLaunch":
             MessageLookupByLibrary.simpleMessage("लॉन्च नहीं कर सका"),
+        "creditAdded":
+            MessageLookupByLibrary.simpleMessage("1 क्रेडिट जोड़ा गया।"),
+        "creditPending": MessageLookupByLibrary.simpleMessage(
+            "AdMob से इनाम की पुष्टि के बाद क्रेडिट दिखेगा।"),
         "cristaishTitle":
             MessageLookupByLibrary.simpleMessage("हीमोग्लोबिन क्रिस्टल्स"),
         "cytoplasmicInclusionsTitle":
@@ -146,6 +182,9 @@ class MessageLookup extends MessageLookupByLibrary {
         "flowerCellsDescription": MessageLookupByLibrary.simpleMessage(
             "इनमें एक अनियमित, जटिल नाभिक होता है, जिसमें फूल जैसा रूप होता है।\nकुछ में स्पष्ट न्यूक्लियोली दिखाई देती है।\nवयस्क टी-सेल ल्यूकेमिया/लिम्फोमा में पाया जाता है, जो HTLV-1 वायरस से जुड़ा है।"),
         "foicesTitle": MessageLookupByLibrary.simpleMessage("सिकल कोशिकाएं"),
+        "freeCreditsRemaining": m2,
+        "freePlanAllowance": MessageLookupByLibrary.simpleMessage(
+            "मुफ़्त योजना में हर महीने 3 क्रेडिट मिलते हैं।"),
         "french": MessageLookupByLibrary.simpleMessage("फ्रेंच"),
         "german": MessageLookupByLibrary.simpleMessage("जर्मन"),
         "hairyCells":
@@ -214,6 +253,7 @@ class MessageLookup extends MessageLookupByLibrary {
             "साइटोप्लाज्मिक ग्रैन्यूल्स: आमतौर पर दिखाई देने वाले ग्रैन्यूल्स नहीं होते हैं।"),
         "monocytesTopic5": MessageLookupByLibrary.simpleMessage(
             "गतिशीलता और गतिविधि: वे गतिशील होते हैं और जब वे ऊतकों में जाते हैं तो मैक्रोफेज में परिवर्तित हो जाते हैं।"),
+        "monthlyPrice": m3,
         "mordidasTitle": MessageLookupByLibrary.simpleMessage("बाइट कोशिकाएं"),
         "moreExamples": MessageLookupByLibrary.simpleMessage("अधिक उदाहरण"),
         "mottCells": MessageLookupByLibrary.simpleMessage("मॉट कोशिकाएं"),
@@ -221,11 +261,12 @@ class MessageLookup extends MessageLookupByLibrary {
             "प्लाज्मा कोशिकाएं जिनमें साइटोप्लाज्म में गोलाकार समावेशन होते हैं (इम्युनोग्लोबुलिन से भरे पुटिका)।\nये प्रतिक्रियाशील प्लास्मोसाइटोसिस, मल्टीपल मायलोमा और बड़े बी-सेल लिम्फोमा में दिखाई देते हैं।"),
         "msg_agreeing": MessageLookupByLibrary.simpleMessage(
             "आपकी रिपोर्ट सफलतापूर्वक सहेजी गई है!"),
-        "msg_confirmCalculateCells": m0,
+        "msg_confirmCalculateCells": m4,
         "msg_confirmClearAllValues": MessageLookupByLibrary.simpleMessage(
-            "क्या आप जोड़ना जारी रखना चाहते हैं या रिपोर्ट बनाना चाहते हैं?"),
+            "क्या आप वाकई सभी गिनतियाँ साफ़ करना चाहते हैं?"),
         "msg_reportDeleted":
             MessageLookupByLibrary.simpleMessage("रिपोर्ट हटाई गई!"),
+        "mySubscription": MessageLookupByLibrary.simpleMessage("मेरी सदस्यता"),
         "myeloblastTitle":
             MessageLookupByLibrary.simpleMessage("माइलोब्लास्ट्स"),
         "neoplasticClonalLymphocytes": MessageLookupByLibrary.simpleMessage(
@@ -248,6 +289,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "neutrophilsTopic5": MessageLookupByLibrary.simpleMessage(
             "गतिशीलता और गतिविधि: न्यूट्रोफिल्स अत्यधिक गतिशील होते हैं और बैक्टीरिया को फागोसाइटोज करते हैं।"),
         "no": MessageLookupByLibrary.simpleMessage("नहीं"),
+        "noCellsIdentified": MessageLookupByLibrary.simpleMessage(
+            "इस तस्वीर में किसी कोशिका की पहचान नहीं हो सकी।"),
         "noCoordinates":
             MessageLookupByLibrary.simpleMessage("कोई समन्वय नहीं"),
         "noName": MessageLookupByLibrary.simpleMessage("कोई नाम नहीं"),
@@ -262,6 +305,11 @@ class MessageLookup extends MessageLookupByLibrary {
         "patientName": MessageLookupByLibrary.simpleMessage("रोगी का नाम"),
         "pilosasTitle": MessageLookupByLibrary.simpleMessage("हेयरिस"),
         "pixKey": MessageLookupByLibrary.simpleMessage("पिक्स कुंजी"),
+        "planAllowance": m5,
+        "plansLoadFailed": MessageLookupByLibrary.simpleMessage(
+            "सदस्यता योजनाएँ लोड नहीं हो सकीं।"),
+        "plansUnavailable": MessageLookupByLibrary.simpleMessage(
+            "इस स्टोर में अभी कोई योजना उपलब्ध नहीं है।"),
         "plasmaCells":
             MessageLookupByLibrary.simpleMessage("प्लाज्मा कोशिकाएं"),
         "plasmaCellsDescription": MessageLookupByLibrary.simpleMessage(
@@ -274,8 +322,19 @@ class MessageLookup extends MessageLookupByLibrary {
         "ponteadoTitle":
             MessageLookupByLibrary.simpleMessage("बेसोफिलिक स्टिपलिंग"),
         "portuguese": MessageLookupByLibrary.simpleMessage("पुर्तगाली"),
+        "possibleCellConfusions":
+            MessageLookupByLibrary.simpleMessage("मिलती-जुलती कोशिकाएँ"),
+        "possibleFindings":
+            MessageLookupByLibrary.simpleMessage("संभावित निष्कर्ष"),
+        "predictionConfidence": m6,
+        "predictionDeformation": m7,
+        "predictionResembles": m8,
+        "privacyPolicyLabel":
+            MessageLookupByLibrary.simpleMessage("गोपनीयता नीति"),
         "promielocitosTitle":
             MessageLookupByLibrary.simpleMessage("प्रोमाइलोसाइट्स"),
+        "purchaseFailed":
+            MessageLookupByLibrary.simpleMessage("खरीद पूरी नहीं हो सकी।"),
         "quantity": MessageLookupByLibrary.simpleMessage("मात्रा"),
         "rateUs": MessageLookupByLibrary.simpleMessage("हमें रेट करें"),
         "reactiveOrActivatedLymphocytes": MessageLookupByLibrary.simpleMessage(
@@ -289,16 +348,37 @@ class MessageLookup extends MessageLookupByLibrary {
         "reportSaved": MessageLookupByLibrary.simpleMessage("रिपोर्ट सहेजी गई"),
         "resetConfiguration":
             MessageLookupByLibrary.simpleMessage("कॉन्फ़िगरेशन रीसेट करें"),
+        "restorePurchases":
+            MessageLookupByLibrary.simpleMessage("खरीदारियाँ बहाल करें"),
+        "restorePurchasesFailed": MessageLookupByLibrary.simpleMessage(
+            "खरीदारियाँ बहाल नहीं हो सकीं।"),
         "reticulocitosTitle":
             MessageLookupByLibrary.simpleMessage("रेटिकुलोसाइट्स"),
+        "rewardDailyLimit": MessageLookupByLibrary.simpleMessage(
+            "हर दिन अधिकतम 2 क्रेडिट (UTC)।"),
+        "rewardLimit": MessageLookupByLibrary.simpleMessage(
+            "वीडियो की सीमा पूरी हो गई है। बाद में कोशिश करें।"),
+        "rewardUnavailable": MessageLookupByLibrary.simpleMessage(
+            "अभी कोई वीडियो उपलब्ध नहीं है।"),
         "save": MessageLookupByLibrary.simpleMessage("सहेजें"),
         "saveReport": MessageLookupByLibrary.simpleMessage(
+            "क्या आप रिपोर्ट सहेजना चाहते हैं?"),
+        "saveReportQuestion": MessageLookupByLibrary.simpleMessage(
             "क्या आप रिपोर्ट सहेजना चाहते हैं?"),
         "savedReports":
             MessageLookupByLibrary.simpleMessage("सहेजी गई रिपोर्ट"),
         "search": MessageLookupByLibrary.simpleMessage("खोजें"),
         "seeReports": MessageLookupByLibrary.simpleMessage("रिपोर्ट देखें"),
         "selectLanguage": MessageLookupByLibrary.simpleMessage("भाषा चुनें"),
+        "sendImageDisclosure": MessageLookupByLibrary.simpleMessage(
+            "शैक्षिक विश्लेषण के लिए तस्वीर Google Gemini को भेजी जाएगी। ऐसी तस्वीरें चुनें जिनसे मरीज़ की पहचान न हो।"),
+        "sendImageTitle":
+            MessageLookupByLibrary.simpleMessage("Gemini को तस्वीर भेजें?"),
+        "sendReportDisclosure": MessageLookupByLibrary.simpleMessage(
+            "कोशिकाओं की गिनती और दर्ज उम्र शैक्षिक विश्लेषण के लिए Google Gemini को भेजी जाएँगी। नाम और टिप्पणियाँ नहीं भेजे जाएँगे।"),
+        "sendReportTitle":
+            MessageLookupByLibrary.simpleMessage("Gemini को रिपोर्ट भेजें?"),
+        "sendToAi": MessageLookupByLibrary.simpleMessage("भेजें"),
         "settings": MessageLookupByLibrary.simpleMessage("सेटिंग्स"),
         "shapeCells": MessageLookupByLibrary.simpleMessage("आकार कोशिकाएं"),
         "shareReport":
@@ -307,13 +387,22 @@ class MessageLookup extends MessageLookupByLibrary {
         "spanish": MessageLookupByLibrary.simpleMessage("स्पेनिश"),
         "sub_msg_confirmCalculateCells": MessageLookupByLibrary.simpleMessage(
             "क्या आप जोड़ना जारी रखना चाहते हैं या रिपोर्ट बनाना चाहते हैं?"),
+        "subscriptionConfirmed":
+            MessageLookupByLibrary.simpleMessage("सदस्यता की पुष्टि हुई!"),
+        "subscriptionDisclosure": MessageLookupByLibrary.simpleMessage(
+            "हर तस्वीर के विश्लेषण में 1 क्रेडिट और हर रिपोर्ट के विश्लेषण में 2 क्रेडिट लगते हैं। रद्द करने तक सदस्यता उसी कीमत पर अपने आप नवीनीकृत होती है। नवीनीकरण से कम से कम 24 घंटे पहले स्टोर खाते में सदस्यता रद्द करें।"),
         "subtypesAndVariations": MessageLookupByLibrary.simpleMessage(
             "उपप्रकार और रूपात्मक विविधताएं"),
         "support": MessageLookupByLibrary.simpleMessage("समर्थन"),
+        "supportIdCopied":
+            MessageLookupByLibrary.simpleMessage("सहायता आईडी कॉपी हो गई।"),
+        "supportIdCopyFailed": MessageLookupByLibrary.simpleMessage(
+            "सहायता आईडी कॉपी नहीं हो सकी।"),
         "supportOurProject": MessageLookupByLibrary.simpleMessage(
             "हमारे प्रोजेक्ट का समर्थन करें"),
         "tagalog": MessageLookupByLibrary.simpleMessage("तागालोग"),
         "takePhoto": MessageLookupByLibrary.simpleMessage("फोटो लें"),
+        "termsOfUse": MessageLookupByLibrary.simpleMessage("उपयोग की शर्तें"),
         "thai": MessageLookupByLibrary.simpleMessage("थाई"),
         "thanks": MessageLookupByLibrary.simpleMessage("धन्यवाद संदेश"),
         "thanksMessage": MessageLookupByLibrary.simpleMessage(
@@ -332,9 +421,12 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("विल्स लिम्फोसाइट्स"),
         "villousLymphocytesDescription": MessageLookupByLibrary.simpleMessage(
             "परिपक्व और छोटे, एक अंडाकार नाभिक और संकुचित क्रोमेटिन के साथ।\nसाइटोप्लाज्म थोड़ा बेसोफिलिक होता है और एक या दोनों सिरों पर विली होता है।\nस्प्लेनिक सीमांत क्षेत्र लिम्फोमा से जुड़ा हुआ है।"),
+        "watchForCredit": MessageLookupByLibrary.simpleMessage(
+            "वीडियो देखें और 1 क्रेडिट पाएँ"),
         "whiteCells": MessageLookupByLibrary.simpleMessage("सफेद कोशिकाएं"),
         "whySupport":
             MessageLookupByLibrary.simpleMessage("हमें समर्थन क्यों करें?"),
+        "yearlyPrice": m9,
         "yes": MessageLookupByLibrary.simpleMessage("हाँ")
       };
 }

@@ -1,3 +1,5 @@
+import 'package:intl/intl.dart';
+import 'package:wbc_counter/generated/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:wbc_counter/bloc/theme/theme_bloc.dart';
@@ -35,14 +37,19 @@ class PredictionWidget extends StatelessWidget {
             style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
           ),
           const SizedBox(height: 5),
-          Text(
-              'Confiança: ${(prediction.confidence * 100).toStringAsFixed(2)}%'),
+          Text(S.of(context).predictionConfidence(
+              NumberFormat.decimalPercentPattern(
+                      locale: Localizations.localeOf(context).toLanguageTag(),
+                      decimalDigits: 2)
+                  .format(prediction.confidence))),
           const SizedBox(height: 5),
           Text(prediction.description),
           if (prediction.possibleDeformation != null) ...[
             const SizedBox(height: 8),
             Text(
-              'Possível deformação: ${prediction.possibleDeformation}',
+              S
+                  .of(context)
+                  .predictionDeformation(prediction.possibleDeformation!),
               style: const TextStyle(
                   fontWeight: FontWeight.w600, color: Colors.deepOrange),
             ),
@@ -50,7 +57,9 @@ class PredictionWidget extends StatelessWidget {
           if (prediction.resemblesAlso.isNotEmpty) ...[
             const SizedBox(height: 8),
             Text(
-              'Pode ser confundida com: ${prediction.resemblesAlso.join(", ")}',
+              S
+                  .of(context)
+                  .predictionResembles(prediction.resemblesAlso.join(", ")),
               style: const TextStyle(fontStyle: FontStyle.italic),
             ),
           ],

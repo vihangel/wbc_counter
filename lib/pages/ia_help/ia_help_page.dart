@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 import 'package:wbc_counter/repositories/reward_repository.dart';
 import 'package:wbc_counter/core/ad_constants.dart';
@@ -36,18 +35,12 @@ class AiHelpPageState extends State<AiHelpPage> {
         imageQuality: 90,
       );
       if (pickedFile == null || !mounted) return;
-      final locale = Intl.getCurrentLocale().replaceAll('_', '-');
-      final languageCode = locale == 'br' ? 'pt-BR' : locale;
-      final isPortuguese = languageCode.split('-').first == 'pt';
+      final languageCode = Localizations.localeOf(context).toLanguageTag();
       final send = await showDialog<bool>(
         context: context,
         builder: (context) => AlertDialog(
-          title: Text(isPortuguese
-              ? 'Enviar imagem ao Gemini?'
-              : 'Send image to Gemini?'),
-          content: Text(isPortuguese
-              ? 'A imagem será enviada ao Google Gemini para análise educacional. Use somente fotos sem dados que identifiquem pacientes.'
-              : 'The image will be sent to Google Gemini for educational analysis. Use only photos without information that identifies patients.'),
+          title: Text(S.of(context).sendImageTitle),
+          content: Text(S.of(context).sendImageDisclosure),
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(context, false),
@@ -55,7 +48,7 @@ class AiHelpPageState extends State<AiHelpPage> {
             ),
             FilledButton(
               onPressed: () => Navigator.pop(context, true),
-              child: Text(isPortuguese ? 'Enviar' : 'Send'),
+              child: Text(S.of(context).sendToAi),
             ),
           ],
         ),
@@ -80,7 +73,8 @@ class AiHelpPageState extends State<AiHelpPage> {
         MaterialPageRoute(builder: (context) => const PaywallPage()),
       );
     } catch (error) {
-      if (mounted) _showErrorDialog(error.toString());
+      debugPrint(error.toString());
+      if (mounted) _showErrorDialog(S.of(context).aiAnalysisFailed);
     } finally {
       if (mounted) setState(() => _isLoading = false);
     }
@@ -145,10 +139,7 @@ class AiHelpPageState extends State<AiHelpPage> {
             ),
             if (_isLoading) const Center(child: CircularProgressIndicator()),
             const SizedBox(height: 16),
-            RewardActions(
-              isPortuguese:
-                  RegExp(r'^(pt|br)([_-]|$)').hasMatch(Intl.getCurrentLocale()),
-            ),
+            const RewardActions(),
           ],
         ),
       ),

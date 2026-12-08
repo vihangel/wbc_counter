@@ -1,3 +1,4 @@
+import 'package:wbc_counter/generated/l10n.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:in_app_purchase/in_app_purchase.dart';
@@ -20,22 +21,20 @@ class _PaywallPageState extends State<PaywallPage> {
   Map<String, ProductDetails> _products = {};
   bool _isLoading = true;
   bool _isBusy = false;
-  String? _error;
+  bool _failedToLoad = false;
 
   @override
   void initState() {
     super.initState();
     _purchases.onError = (message) {
-      if (!mounted) return;
-      setState(() => _isBusy = false);
-      ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text(message)));
+      debugPrint(message);
+      _showPurchaseError((s) => s.purchaseFailed);
     };
     _purchases.onValidated = () {
       if (!mounted) return;
       setState(() => _isBusy = false);
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Assinatura confirmada!')),
+        SnackBar(content: Text(S.of(context).subscriptionConfirmed)),
       );
     };
     _purchases.start();
@@ -52,8 +51,9 @@ class _PaywallPageState extends State<PaywallPage> {
       });
     } catch (e) {
       if (!mounted) return;
+      debugPrint(e.toString());
       setState(() {
-        _error = 'Não foi possível carregar os planos: $e';
+        _failedToLoad = true;
         _isLoading = false;
       });
     }
@@ -72,7 +72,7 @@ class _PaywallPageState extends State<PaywallPage> {
     try {
       await _purchases.buy(product);
     } catch (_) {
-      _purchases.onError?.call('Não foi possível iniciar a compra.');
+      _showPurchaseError((s) => s.purchaseFailed);
     }
   }
 
@@ -81,10 +81,18 @@ class _PaywallPageState extends State<PaywallPage> {
     try {
       await _purchases.restore();
     } catch (_) {
-      _purchases.onError?.call('Não foi possível restaurar as compras.');
+      _showPurchaseError((s) => s.restorePurchasesFailed);
     } finally {
       if (mounted) setState(() => _isBusy = false);
     }
+  }
+
+  void _showPurchaseError(String Function(S) message) {
+    if (!mounted) return;
+    setState(() => _isBusy = false);
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(message(S.of(context)))),
+    );
   }
 
   Future<void> _open(String url) =>
@@ -98,11 +106,11 @@ class _PaywallPageState extends State<PaywallPage> {
     final credits = context.watch<CreditsStatusNotifier>().status;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Minha assinatura')),
+      appBar: AppBar(title: Text(S.of(context).mySubscription)),
       body: _isLoading
           ? const Center(child: CircularProgressIndicator())
-          : _error != null
-              ? Center(child: Text(_error!))
+          : _failedToLoad
+              ? Center(child: Text(S.of(context).plansLoadFailed))
               : ListView(
                   padding: const EdgeInsets.all(16),
                   children: [
@@ -112,27 +120,28 @@ class _PaywallPageState extends State<PaywallPage> {
                         child: ListTile(
                           leading: const Icon(Icons.check_circle,
                               color: Colors.deepPurple),
-                          title: Text(
-                              'Plano ativo: ${_planName(credits.planProductId)}'),
-                          subtitle: Text(
-                              '${credits.creditsRemaining} créditos disponíveis neste período'),
+                          title: Text(S
+                              .of(context)
+                              .activePlan(_planName(credits.planProductId))),
+                          subtitle: Text(S
+                              .of(context)
+                              .availableCredits(credits.creditsRemaining)),
                         ),
                       )
                     else
                       Card(
                         child: ListTile(
-                          title: Text(
-                              '${credits.creditsRemaining} créditos gratuitos restantes'),
-                          subtitle: const Text(
-                              'O plano gratuito inclui 3 créditos por mês'),
+                          title: Text(S
+                              .of(context)
+                              .freeCreditsRemaining(credits.creditsRemaining)),
+                          subtitle: Text(S.of(context).freePlanAllowance),
                         ),
                       ),
                     const SizedBox(height: 16),
-                    if (_products.isEmpty)
-                      const Text('Planos indisponíveis nesta loja no momento.'),
+                    if (_products.isEmpty) Text(S.of(context).plansUnavailable),
                     _PlanCard(
                       title: 'Plus',
-                      description: '40 créditos por mês, sem anúncios',
+                      description: S.of(context).planAllowance(40),
                       monthly: _products[SubscriptionProducts.plusMonthly],
                       yearly: _products[SubscriptionProducts.plusYearly],
                       isBusy: _isBusy,
@@ -141,7 +150,7 @@ class _PaywallPageState extends State<PaywallPage> {
                     const SizedBox(height: 12),
                     _PlanCard(
                       title: 'Pro',
-                      description: '120 créditos por mês, sem anúncios',
+                      description: S.of(context).planAllowance(120),
                       monthly: _products[SubscriptionProducts.proMonthly],
                       yearly: _products[SubscriptionProducts.proYearly],
                       isBusy: _isBusy,
@@ -150,14 +159,12 @@ class _PaywallPageState extends State<PaywallPage> {
                     const SizedBox(height: 24),
                     TextButton(
                       onPressed: _isBusy ? null : _restore,
-                      child: const Text('Restaurar compras'),
+                      child: Text(S.of(context).restorePurchases),
                     ),
                     const SizedBox(height: 8),
-                    const Text(
-                      'Cada análise de foto usa 1 crédito e cada análise de laudo usa 2. '
-                      'A assinatura renova automaticamente pelo mesmo valor até ser cancelada. '
-                      'Cancele quando quiser nas assinaturas da sua conta na loja, até 24 horas antes da renovação.',
-                      style: TextStyle(fontSize: 12, color: Colors.grey),
+                    Text(
+                      S.of(context).subscriptionDisclosure,
+                      style: const TextStyle(fontSize: 12, color: Colors.grey),
                       textAlign: TextAlign.center,
                     ),
                     Wrap(
@@ -165,18 +172,18 @@ class _PaywallPageState extends State<PaywallPage> {
                       children: [
                         TextButton(
                           onPressed: () => _open(LegalLinks.privacyPolicy),
-                          child: const Text('Política de privacidade'),
+                          child: Text(S.of(context).privacyPolicyLabel),
                         ),
                         if (defaultTargetPlatform == TargetPlatform.iOS)
                           TextButton(
                             onPressed: () => _open(LegalLinks.appleTerms),
-                            child: const Text('Termos de uso'),
+                            child: Text(S.of(context).termsOfUse),
                           ),
                       ],
                     ),
-                    const Text(
-                      'A análise por IA é educacional e não substitui o laudo de um profissional.',
-                      style: TextStyle(fontSize: 12, color: Colors.grey),
+                    Text(
+                      S.of(context).aiEducationalDisclaimer,
+                      style: const TextStyle(fontSize: 12, color: Colors.grey),
                       textAlign: TextAlign.center,
                     ),
                   ],
@@ -222,7 +229,7 @@ class _PlanCard extends StatelessWidget {
                   Expanded(
                     child: OutlinedButton(
                       onPressed: isBusy ? null : () => onBuy(monthly!.id),
-                      child: Text('${monthly!.price}/mês'),
+                      child: Text(S.of(context).monthlyPrice(monthly!.price)),
                     ),
                   ),
                 if (monthly != null && yearly != null) const SizedBox(width: 8),
@@ -230,7 +237,7 @@ class _PlanCard extends StatelessWidget {
                   Expanded(
                     child: ElevatedButton(
                       onPressed: isBusy ? null : () => onBuy(yearly!.id),
-                      child: Text('${yearly!.price}/ano'),
+                      child: Text(S.of(context).yearlyPrice(yearly!.price)),
                     ),
                   ),
               ],

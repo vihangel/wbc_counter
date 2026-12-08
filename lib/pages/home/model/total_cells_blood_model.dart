@@ -309,6 +309,11 @@ class TotalCellsBlood extends HiveObject {
     );
   }
 
+  static Map<String, String> localizedTitles(S strings) => {
+        for (final cell in TotalCellsBlood.defaultValue(strings).allCells)
+          cell.name: cell.title,
+      };
+
   String get reportText =>
       allCells.map((e) => '${e.title}: ${e.quantity}').toList().join('\n');
 
