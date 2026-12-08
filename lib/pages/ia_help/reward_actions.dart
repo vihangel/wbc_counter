@@ -122,8 +122,7 @@ class _RewardActionsState extends State<RewardActions> {
           ),
         TextButton(
           onPressed: _busy ? null : _copySupportId,
-          child: Text(_t('Copiar ID para receber créditos de teste',
-              'Copy support ID for test credits')),
+          child: Text(_t('Copiar ID de suporte', 'Copy support ID')),
         ),
       ],
     );

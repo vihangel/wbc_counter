@@ -1,6 +1,9 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:in_app_purchase/in_app_purchase.dart';
 import 'package:provider/provider.dart';
+import 'package:url_launcher/url_launcher.dart';
+import 'package:wbc_counter/core/legal_links.dart';
 import 'package:wbc_counter/core/subscription/credits_status_notifier.dart';
 import 'package:wbc_counter/core/subscription/subscription_products.dart';
 import 'package:wbc_counter/repositories/purchase_repository.dart';
@@ -84,6 +87,12 @@ class _PaywallPageState extends State<PaywallPage> {
     }
   }
 
+  Future<void> _open(String url) =>
+      launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
+
+  String _planName(String? productId) =>
+      (productId?.startsWith('wbc_pro') ?? false) ? 'Pro' : 'Plus';
+
   @override
   Widget build(BuildContext context) {
     final credits = context.watch<CreditsStatusNotifier>().status;
@@ -103,7 +112,8 @@ class _PaywallPageState extends State<PaywallPage> {
                         child: ListTile(
                           leading: const Icon(Icons.check_circle,
                               color: Colors.deepPurple),
-                          title: Text('Plano ativo: ${credits.planProductId}'),
+                          title: Text(
+                              'Plano ativo: ${_planName(credits.planProductId)}'),
                           subtitle: Text(
                               '${credits.creditsRemaining} créditos disponíveis neste período'),
                         ),
@@ -143,6 +153,27 @@ class _PaywallPageState extends State<PaywallPage> {
                       child: const Text('Restaurar compras'),
                     ),
                     const SizedBox(height: 8),
+                    const Text(
+                      'Cada análise de foto usa 1 crédito e cada análise de laudo usa 2. '
+                      'A assinatura renova automaticamente pelo mesmo valor até ser cancelada. '
+                      'Cancele quando quiser nas assinaturas da sua conta na loja, até 24 horas antes da renovação.',
+                      style: TextStyle(fontSize: 12, color: Colors.grey),
+                      textAlign: TextAlign.center,
+                    ),
+                    Wrap(
+                      alignment: WrapAlignment.center,
+                      children: [
+                        TextButton(
+                          onPressed: () => _open(LegalLinks.privacyPolicy),
+                          child: const Text('Política de privacidade'),
+                        ),
+                        if (defaultTargetPlatform == TargetPlatform.iOS)
+                          TextButton(
+                            onPressed: () => _open(LegalLinks.appleTerms),
+                            child: const Text('Termos de uso'),
+                          ),
+                      ],
+                    ),
                     const Text(
                       'A análise por IA é educacional e não substitui o laudo de um profissional.',
                       style: TextStyle(fontSize: 12, color: Colors.grey),

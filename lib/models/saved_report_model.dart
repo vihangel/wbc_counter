@@ -1,4 +1,5 @@
 import 'package:hive/hive.dart';
+import 'package:wbc_counter/models/report_ai_analysis_model.dart';
 import 'package:wbc_counter/pages/home/model/report_image_model.dart';
 import 'package:wbc_counter/pages/home/model/total_cells_blood_model.dart';
 
@@ -33,6 +34,9 @@ class SaveReportModel extends HiveObject {
   @HiveField(8)
   final List<ReportImageModel>? findings;
 
+  @HiveField(9)
+  ReportAiAnalysis? aiAnalysis;
+
   SaveReportModel({
     this.name,
     this.type,
@@ -42,6 +46,7 @@ class SaveReportModel extends HiveObject {
     this.observation,
     this.id,
     this.findings,
+    this.aiAnalysis,
   }) : createdAt = DateTime.now();
 
   SaveReportModel copyWith({
@@ -53,6 +58,7 @@ class SaveReportModel extends HiveObject {
     String? observation,
     String? id,
     List<ReportImageModel>? findings,
+    ReportAiAnalysis? aiAnalysis,
   }) {
     return SaveReportModel(
       name: name ?? this.name,
@@ -63,6 +69,7 @@ class SaveReportModel extends HiveObject {
       observation: observation ?? this.observation,
       id: id ?? this.id,
       findings: findings ?? this.findings,
+      aiAnalysis: aiAnalysis ?? this.aiAnalysis,
     );
   }
 }

@@ -1,16 +1,21 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:intl/intl.dart';
 import 'package:pie_chart/pie_chart.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:wbc_counter/bloc/cell_count/cell_count_bloc.dart';
 import 'package:wbc_counter/bloc/local_reports/local_reports_bloc.dart';
 import 'package:wbc_counter/generated/l10n.dart';
 import 'package:wbc_counter/models/blood_cells_model.dart';
+import 'package:wbc_counter/models/report_ai_analysis_model.dart';
 import 'package:wbc_counter/models/saved_report_model.dart';
 import 'package:wbc_counter/pages/home/home_page.dart';
 import 'package:wbc_counter/pages/home/model/total_cells_blood_model.dart';
 import 'package:wbc_counter/pages/home/widget/add_report_informations_widget.dart';
 import 'package:wbc_counter/pages/local_reports/local_reports_page.dart';
+import 'package:wbc_counter/pages/report/widget/report_ai_analysis_widget.dart';
+import 'package:wbc_counter/pages/subscription/paywall_page.dart';
+import 'package:wbc_counter/repositories/report_analysis_repository.dart';
 
 class ReportPage extends StatefulWidget {
   final SaveReportModel report;
@@ -32,9 +37,15 @@ class ReportPageState extends State<ReportPage> {
 
   late bool isReadOnly = widget.isReadOnly;
 
+  final _reportAnalysisRepository = ReportAnalysisRepository();
+  ReportAiAnalysis? _aiAnalysis;
+  bool _isAnalyzing = false;
+  String? _aiAnalysisError;
+
   @override
   void initState() {
     super.initState();
+    _aiAnalysis = widget.report.aiAnalysis;
   }
 
   @override
@@ -208,6 +219,33 @@ class ReportPageState extends State<ReportPage> {
                         rows: generateDataRows(
                             widget.report.bloodCells!, context),
                       ),
+                      const SizedBox(height: 16.0),
+                      if (_aiAnalysis != null)
+                        ReportAiAnalysisWidget(analysis: _aiAnalysis!)
+                      else
+                        SizedBox(
+                          width: double.infinity,
+                          child: OutlinedButton.icon(
+                            onPressed: _isAnalyzing ? null : _analyzeWithAi,
+                            icon: _isAnalyzing
+                                ? const SizedBox(
+                                    width: 16,
+                                    height: 16,
+                                    child: CircularProgressIndicator(
+                                        strokeWidth: 2),
+                                  )
+                                : const Icon(Icons.auto_awesome),
+                            label: Text(_isAnalyzing
+                                ? 'Analisando...'
+                                : 'Analisar com IA'),
+                          ),
+                        ),
+                      if (_aiAnalysisError != null)
+                        Padding(
+                          padding: const EdgeInsets.only(top: 8),
+                          child: Text(_aiAnalysisError!,
+                              style: const TextStyle(color: Colors.red)),
+                        ),
                       const SizedBox(height: 32.0),
 
                       TextFormField(
@@ -316,9 +354,62 @@ class ReportPageState extends State<ReportPage> {
       age: age,
       observation: observation,
       bloodCells: widget.report.bloodCells,
+      aiAnalysis: _aiAnalysis,
     );
 
     context.read<CellCountBloc>().add(CellCountSaveEvent(report: report));
+  }
+
+  Future<void> _analyzeWithAi() async {
+    final locale = Intl.getCurrentLocale().replaceAll('_', '-');
+    final languageCode = locale == 'br' ? 'pt-BR' : locale;
+    final isPortuguese = languageCode.split('-').first == 'pt';
+    final send = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(isPortuguese
+            ? 'Enviar laudo ao Gemini?'
+            : 'Send report to Gemini?'),
+        content: Text(isPortuguese
+            ? 'A contagem de células e a idade informada serão enviadas ao Google Gemini para análise educacional. O nome e as observações não são enviados.'
+            : 'The cell counts and the age you entered will be sent to Google Gemini for educational analysis. Name and notes are not sent.'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: Text(MaterialLocalizations.of(context).cancelButtonLabel),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(context, true),
+            child: Text(isPortuguese ? 'Enviar' : 'Send'),
+          ),
+        ],
+      ),
+    );
+    if (send != true || !mounted) return;
+
+    setState(() {
+      _isAnalyzing = true;
+      _aiAnalysisError = null;
+    });
+
+    try {
+      final analysis = await _reportAnalysisRepository.analyze(
+        reportText: widget.report.bloodCells!.reportText,
+        totalWbcCount: widget.report.bloodCells!.totalWbcCount,
+        patientAge: int.tryParse(_ageController.text),
+        languageCode: languageCode,
+      );
+      if (mounted) setState(() => _aiAnalysis = analysis);
+    } on InsufficientReportCredits {
+      if (!mounted) return;
+      await Navigator.of(context).push(
+        MaterialPageRoute(builder: (context) => const PaywallPage()),
+      );
+    } catch (e) {
+      if (mounted) setState(() => _aiAnalysisError = e.toString());
+    } finally {
+      if (mounted) setState(() => _isAnalyzing = false);
+    }
   }
 
   void _deleteReport() async {
