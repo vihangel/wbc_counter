@@ -1,7 +1,7 @@
 const MODEL = Deno.env.get("GEMINI_MODEL") ?? "gemini-3.1-flash-lite";
 // Used when the main model is overloaded, so one busy model doesn't take the
 // AI features down.
-const FALLBACK_MODEL = Deno.env.get("GEMINI_FALLBACK_MODEL") ?? "gemini-flash-latest";
+const FALLBACK_MODEL = Deno.env.get("GEMINI_FALLBACK_MODEL") ?? "gemini-3.5-flash-lite";
 
 interface GenerateJsonParams {
   apiKey: string;
