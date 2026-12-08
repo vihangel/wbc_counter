@@ -72,7 +72,7 @@ Deno.serve(async (req) => {
 
     return jsonResponse({ok: true});
   } catch (e) {
-    console.error("Purchase verification failed", (e as Error).name);
+    console.error("Purchase verification failed", (e as Error).message.slice(0, 200));
     return jsonResponse({error: "Não foi possível validar a compra."}, 500);
   }
 });

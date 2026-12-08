@@ -1,4 +1,7 @@
 const MODEL = Deno.env.get("GEMINI_MODEL") ?? "gemini-3.1-flash-lite";
+// Used when the main model is overloaded, so one busy model doesn't take the
+// AI features down.
+const FALLBACK_MODEL = Deno.env.get("GEMINI_FALLBACK_MODEL") ?? "gemini-flash-latest";
 
 interface GenerateJsonParams {
   apiKey: string;
@@ -21,27 +24,36 @@ export async function generateJson(params: GenerateJsonParams): Promise<unknown>
     });
   }
 
-  const res = await fetch(
-    `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`,
-    {
-      method: "POST",
-      signal: AbortSignal.timeout(50_000),
-      headers: {
-        "Content-Type": "application/json",
-        "x-goog-api-key": params.apiKey,
-      },
-      body: JSON.stringify({
-        contents: [{parts}],
-        generationConfig: {
-          responseMimeType: "application/json",
-          responseSchema: params.responseSchema,
+  const request = (model: string) =>
+    fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
+      {
+        method: "POST",
+        signal: AbortSignal.timeout(50_000),
+        headers: {
+          "Content-Type": "application/json",
+          "x-goog-api-key": params.apiKey,
         },
-      }),
-    }
-  );
+        body: JSON.stringify({
+          contents: [{parts}],
+          generationConfig: {
+            responseMimeType: "application/json",
+            responseSchema: params.responseSchema,
+          },
+        }),
+      },
+    );
+
+  let res = await request(MODEL);
+  if (res.status === 429 || res.status >= 500) {
+    console.warn("Gemini primary model status", res.status);
+    res = await request(FALLBACK_MODEL);
+  }
 
   if (!res.ok) {
-    console.warn("Gemini upstream HTTP status", res.status);
+    // Google's error body explains quota/billing problems and holds no secrets.
+    const detail = (await res.text()).slice(0, 300);
+    console.warn("Gemini upstream HTTP status", res.status, detail);
     throw new Error(`Gemini API error ${res.status}`);
   }
 

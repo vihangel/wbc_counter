@@ -1,4 +1,4 @@
-import jwt from "npm:jsonwebtoken@9";
+import {importPKCS8, SignJWT} from "npm:jose@5";
 
 interface AppleCredentials {
   issuerId: string;
@@ -14,14 +14,16 @@ export interface AppleSubscriptionInfo {
   isActive: boolean;
 }
 
-function signAppStoreJwt(creds: AppleCredentials): string {
-  return jwt.sign({bid: creds.bundleId}, creds.privateKey, {
-    algorithm: "ES256",
-    expiresIn: "5m",
-    issuer: creds.issuerId,
-    audience: "appstoreconnect-v1",
-    keyid: creds.keyId,
-  });
+// jose uses Web Crypto; jsonwebtoken rejects P-256 keys on the Edge runtime.
+async function signAppStoreJwt(creds: AppleCredentials): Promise<string> {
+  const key = await importPKCS8(creds.privateKey, "ES256");
+  return await new SignJWT({bid: creds.bundleId})
+    .setProtectedHeader({alg: "ES256", kid: creds.keyId, typ: "JWT"})
+    .setIssuer(creds.issuerId)
+    .setAudience("appstoreconnect-v1")
+    .setIssuedAt()
+    .setExpirationTime("5m")
+    .sign(key);
 }
 
 async function callTransactionInfo(
@@ -32,7 +34,13 @@ async function callTransactionInfo(
   const res = await fetch(`${baseUrl}/inApps/v1/transactions/${encodeURIComponent(transactionId)}`, {
     headers: {Authorization: `Bearer ${token}`},
   });
-  if (res.status === 404) return null;
+  // Production answers 401 until the app has a released purchase, which would
+  // otherwise stop App Review's sandbox purchases from being checked.
+  if (res.status === 404 ||
+      (res.status === 401 && !baseUrl.includes("sandbox"))) {
+    if (res.status === 401) console.warn("App Store production returned 401");
+    return null;
+  }
   if (!res.ok) {
     throw new Error(`App Store Server API error ${res.status}: ${await res.text()}`);
   }
@@ -57,7 +65,7 @@ export async function fetchAppleSubscription(
   creds: AppleCredentials,
   transactionId: string
 ): Promise<AppleSubscriptionInfo> {
-  const token = signAppStoreJwt(creds);
+  const token = await signAppStoreJwt(creds);
 
   for (const baseUrl of [
     "https://api.storekit.apple.com",
