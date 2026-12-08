@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:wbc_counter/generated/l10n.dart';
+import 'package:wbc_counter/pages/ia_help/ia_help_page.dart';
 import 'package:wbc_counter/pages/tips/tips_page.dart';
 
 class AppBarWidget extends StatelessWidget implements PreferredSizeWidget {
@@ -22,6 +24,15 @@ class AppBarWidget extends StatelessWidget implements PreferredSizeWidget {
       ),
       centerTitle: true,
       actions: [
+        IconButton(
+          tooltip: S.of(context).aiHelpPage,
+          icon: const Icon(Icons.camera_alt_outlined),
+          onPressed: () {
+            Navigator.of(context).push(
+              MaterialPageRoute(builder: (_) => const AiHelpPage()),
+            );
+          },
+        ),
         IconButton(
           icon: const Icon(Icons.help_outline),
           onPressed: () {

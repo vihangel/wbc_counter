@@ -1,10 +1,9 @@
-import 'dart:io';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:wbc_counter/bloc/theme/theme_bloc.dart';
+import 'package:wbc_counter/core/app_locale.dart';
 import 'package:wbc_counter/generated/l10n.dart';
 import 'package:wbc_counter/models/config_model.dart';
 import 'package:wbc_counter/pages/config/widget/dialog_language_picker.dart';
@@ -25,6 +24,7 @@ class ConfigPageState extends State<ConfigPage> {
   Future<void> loadConfiguration() async {
     loading = true;
     final prefs = await SharedPreferences.getInstance();
+    if (!mounted) return;
     setState(() {
       _appConfig = AppConfigModel(
         isVibrationEnabled: prefs.getBool('isVibrationEnabled') ?? true,
@@ -37,7 +37,7 @@ class ConfigPageState extends State<ConfigPage> {
               .add(TextEditingController(text: threshold.toString()));
           return int.tryParse(threshold) ?? 0;
         }).toList(),
-        language: prefs.getString('language') ?? Platform.localeName,
+        language: appLocale.value.languageCode,
       );
       loading = false;
     });
@@ -56,22 +56,23 @@ class ConfigPageState extends State<ConfigPage> {
         _appConfig.alertThresholds
             .map((threshold) => threshold.toString())
             .toList());
-    await prefs.setString('language', _appConfig.language);
   }
 
-  final S s = S();
-  List<LanguageOption> get languageOptions => [
-        LanguageOption('us', s.english, 'assets/flags/us.svg'),
-        LanguageOption('br', s.portuguese, 'assets/flags/br.svg'),
-        LanguageOption('es', s.spanish, 'assets/flags/es.svg'),
-        LanguageOption('fr', s.french, 'assets/flags/fr.svg'),
-        LanguageOption('it', s.italian, 'assets/flags/it.svg'),
-        LanguageOption('tl', s.tagalog, 'assets/flags/tl.svg'),
-        LanguageOption('hi', s.hindi, 'assets/flags/hi.svg'),
-        LanguageOption('th', s.thai, 'assets/flags/th.svg'),
-        LanguageOption('ar', s.arabic, 'assets/flags/ar.svg'),
-        LanguageOption('de', s.german, 'assets/flags/de.svg'),
-      ];
+  List<LanguageOption> get languageOptions {
+    final s = S.of(context);
+    return [
+      LanguageOption('en', s.english, 'assets/flags/us.svg'),
+      LanguageOption('pt', s.portuguese, 'assets/flags/br.svg'),
+      LanguageOption('es', s.spanish, 'assets/flags/es.svg'),
+      LanguageOption('fr', s.french, 'assets/flags/fr.svg'),
+      LanguageOption('it', s.italian, 'assets/flags/it.svg'),
+      LanguageOption('tl', s.tagalog, 'assets/flags/tl.svg'),
+      LanguageOption('hi', s.hindi, 'assets/flags/hi.svg'),
+      LanguageOption('th', s.thai, 'assets/flags/th.svg'),
+      LanguageOption('ar', s.arabic, 'assets/flags/ar.svg'),
+      LanguageOption('de', s.german, 'assets/flags/de.svg'),
+    ];
+  }
 
   @override
   void initState() {
@@ -81,6 +82,8 @@ class ConfigPageState extends State<ConfigPage> {
 
   @override
   Widget build(BuildContext context) {
+    final selectedLanguage = languageOptions.firstWhere((option) =>
+        option.languageCode == Localizations.localeOf(context).languageCode);
     return Scaffold(
       appBar: AppBar(
         title: Text(S.of(context).configWbc),
@@ -207,11 +210,9 @@ class ConfigPageState extends State<ConfigPage> {
             ), // Language
             ListTile(
               title: Text(S.of(context).language),
-              leading: SvgPicture.asset(
-                  'assets/flags/${(_appConfig.language.length > 2 ? (_appConfig.language).substring(3, 5).toLowerCase() : _appConfig.language)}.svg',
-                  width: 30,
-                  height: 20),
-              subtitle: Text(_appConfig.language),
+              leading: SvgPicture.asset(selectedLanguage.flagAsset,
+                  width: 30, height: 20),
+              subtitle: Text(selectedLanguage.languageName),
               trailing: const Icon(Icons.arrow_forward_ios),
               onTap: () {
                 _showDialogPickerCountry();
@@ -219,7 +220,7 @@ class ConfigPageState extends State<ConfigPage> {
             ),
 
             ListTile(
-              title: const Text('Minha assinatura'),
+              title: Text(S.of(context).mySubscription),
               leading: const Icon(Icons.workspace_premium_outlined),
               trailing: const Icon(Icons.arrow_forward_ios),
               onTap: () {
@@ -259,20 +260,9 @@ class ConfigPageState extends State<ConfigPage> {
                       width: 30, height: 20),
                   title: Text(languageOptions[index].languageName),
                   onTap: () async {
-                    final prefs = await SharedPreferences.getInstance();
-                    await prefs.setString(
-                        'language', languageOptions[index].languageCode);
-
-                    await S.load(Locale.fromSubtags(
-                        languageCode: languageOptions[index].languageCode));
-                    setState(() {
-                      _appConfig = _appConfig.copyWith(
-                          language: languageOptions[index].languageCode);
-                    });
-                    await saveConfiguration();
-
-                    // ignore: use_build_context_synchronously
+                    final languageCode = languageOptions[index].languageCode;
                     Navigator.of(context).pop();
+                    await selectAppLocale(languageCode);
                   },
                 );
               },
@@ -281,20 +271,6 @@ class ConfigPageState extends State<ConfigPage> {
         );
       },
     );
-    /*    DialogPicker(
-      languageOptions: languageOptions,
-      onSelectLanguage: (selectedLanguageCode) async {
-        final prefs = await SharedPreferences.getInstance();
-        await prefs.setString('language', selectedLanguageCode);
-
-        setState(() {
-          _appConfig = _appConfig.copyWith(language: selectedLanguageCode);
-        });
-
-        S.load(Locale(selectedLanguageCode));
-        saveConfiguration();
-      },
-    ); */
   }
 
   @override

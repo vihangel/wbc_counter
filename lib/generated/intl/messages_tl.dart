@@ -20,8 +20,26 @@ typedef String MessageIfAbsent(String messageStr, List<dynamic> args);
 class MessageLookup extends MessageLookupByLibrary {
   String get localeName => 'tl';
 
-  static String m0(totalQuantity) =>
+  static String m0(value) => "Aktibong plano: ${value}";
+
+  static String m1(count) => "Mga available na credit: ${count}";
+
+  static String m2(count) => "Natitirang libreng credit: ${count}";
+
+  static String m3(value) => "${value}/buwan";
+
+  static String m4(totalQuantity) =>
       "Nagdagdag ka ng ${totalQuantity} mga selula";
+
+  static String m5(count) => "${count} credit bawat buwan, walang ad";
+
+  static String m6(value) => "Antas ng katiyakan: ${value}";
+
+  static String m7(value) => "Posibleng pagbabago ng hugis: ${value}";
+
+  static String m8(value) => "Maaaring mapagkamalang: ${value}";
+
+  static String m9(value) => "${value}/taon";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -31,13 +49,22 @@ class MessageLookup extends MessageLookupByLibrary {
         "about": MessageLookupByLibrary.simpleMessage("Tungkol sa"),
         "acantocitosTitle":
             MessageLookupByLibrary.simpleMessage("Acanthocytes"),
+        "activePlan": m0,
+        "adPrivacy": MessageLookupByLibrary.simpleMessage("Privacy ng mga ad"),
         "add": MessageLookupByLibrary.simpleMessage("Idagdag"),
         "addImages":
             MessageLookupByLibrary.simpleMessage("Magdagdag ng mga larawan"),
         "addNewAlertThreshold": MessageLookupByLibrary.simpleMessage(
             "Magdagdag ng bagong alert threshold"),
         "age": MessageLookupByLibrary.simpleMessage("Edad"),
-        "aiHelpPage": MessageLookupByLibrary.simpleMessage("AI Help Page"),
+        "aiAnalysis":
+            MessageLookupByLibrary.simpleMessage("Pagsusuri gamit ang AI"),
+        "aiAnalysisFailed": MessageLookupByLibrary.simpleMessage(
+            "Hindi natapos ang pagsusuri gamit ang AI. Subukan muli."),
+        "aiEducationalDisclaimer": MessageLookupByLibrary.simpleMessage(
+            "Pang-edukasyon ang pagsusuri gamit ang AI at hindi nito pinapalitan ang ulat ng propesyonal."),
+        "aiHelpPage": MessageLookupByLibrary.simpleMessage(
+            "Tulong sa pagkilala ng selula gamit ang AI"),
         "alertThresholds":
             MessageLookupByLibrary.simpleMessage("Abisuhan ang bilang"),
         "alertToCount": MessageLookupByLibrary.simpleMessage(
@@ -45,6 +72,9 @@ class MessageLookup extends MessageLookupByLibrary {
         "alvoTitle": MessageLookupByLibrary.simpleMessage("Target cells"),
         "analysisResults":
             MessageLookupByLibrary.simpleMessage("Mga Resulta ng Pagsusuri"),
+        "analyzeWithAi":
+            MessageLookupByLibrary.simpleMessage("Suriin gamit ang AI"),
+        "analyzing": MessageLookupByLibrary.simpleMessage("Sinusuri…"),
         "appEvaluation":
             MessageLookupByLibrary.simpleMessage("Pagsusuri ng App"),
         "arabic": MessageLookupByLibrary.simpleMessage("Arabic"),
@@ -52,6 +82,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Mga atypical na lymphocytes"),
         "atypicalLymphocytesDescription": MessageLookupByLibrary.simpleMessage(
             "Kasama ang mga reaktibo, neoplastiko, o may hindi tiyak na kasamaan.\nMay mga pagbabago sa morpolohiya na hindi umaangkop sa mga tipikal na pattern, maaaring mag-iba sa laki, hugis, at ratio ng nucleus sa cytoplasm.\nIniuulat kapag may hinala ng matinding immune activation, paunang clonal proliferation, o posibleng neoplastikong pagbabago.\nDapat suriin nang maingat at kaugnay ng mga natuklasang klinikal at laboratoryo."),
+        "availableCredits": m1,
         "backToMenu": MessageLookupByLibrary.simpleMessage("Bumalik sa Menu"),
         "basophilsDescription": MessageLookupByLibrary.simpleMessage(
             "Ang mga basophils ay may bilobadong nucleus, ngunit maaaring mahirap makita dahil sa mga siksik na granules. Ang cytoplasm ay kulay asul-itim dahil sa mga basophilic granules. Sila ay katulad ng laki sa mga neutrophils at eosinophils. Mayroon silang mga siksik na granules, na nagtatago ng nucleus. Kasangkot sila sa malubhang allergic reactions at immune response."),
@@ -90,8 +121,14 @@ class MessageLookup extends MessageLookupByLibrary {
         "continu": MessageLookupByLibrary.simpleMessage("Ipagpatuloy"),
         "contraidasTitle": MessageLookupByLibrary.simpleMessage("Contracted"),
         "coordinate": MessageLookupByLibrary.simpleMessage("Coordinate"),
+        "copySupportId":
+            MessageLookupByLibrary.simpleMessage("Kopyahin ang support ID"),
         "couldNotLaunch":
             MessageLookupByLibrary.simpleMessage("Hindi mabuksan"),
+        "creditAdded":
+            MessageLookupByLibrary.simpleMessage("Nadagdag ang 1 credit."),
+        "creditPending": MessageLookupByLibrary.simpleMessage(
+            "Lalabas ang credit kapag nakumpirma na ng AdMob ang gantimpala."),
         "cristaishTitle":
             MessageLookupByLibrary.simpleMessage("Hemoglobin crystals"),
         "cytoplasmicInclusionsTitle":
@@ -149,6 +186,9 @@ class MessageLookup extends MessageLookupByLibrary {
         "flowerCellsDescription": MessageLookupByLibrary.simpleMessage(
             "May hindi regular, kulubot na nucleus na may anyong bulaklak.\nAng ilan ay may malinaw na nucleolus.\nMatatagpuan sa adult T-cell leukemia/lymphoma na nauugnay sa HTLV-1 virus."),
         "foicesTitle": MessageLookupByLibrary.simpleMessage("Sickle cells"),
+        "freeCreditsRemaining": m2,
+        "freePlanAllowance": MessageLookupByLibrary.simpleMessage(
+            "May kasamang 3 credit bawat buwan ang libreng plano."),
         "french": MessageLookupByLibrary.simpleMessage("Pranses"),
         "german": MessageLookupByLibrary.simpleMessage("Aleman"),
         "hairyCells": MessageLookupByLibrary.simpleMessage(
@@ -216,6 +256,7 @@ class MessageLookup extends MessageLookupByLibrary {
             "Cytoplasmic Granules: Karaniwang walang nakikitang granules."),
         "monocytesTopic5": MessageLookupByLibrary.simpleMessage(
             "Mobilidad at Aktibidad: Sila ay mobile at nagiging macrophages kapag lumipat sa mga tisyu."),
+        "monthlyPrice": m3,
         "mordidasTitle": MessageLookupByLibrary.simpleMessage("Bite cells"),
         "moreExamples":
             MessageLookupByLibrary.simpleMessage("Marami pang halimbawa"),
@@ -224,11 +265,13 @@ class MessageLookup extends MessageLookupByLibrary {
             "Mga plasma cell na naglalaman ng mga bilugang inclusion sa cytoplasm (mga vesicle na puno ng immunoglobulin).\nNakikita sa reactive plasmacytosis, multiple myeloma, at mga lymphoma ng malalaking B cells."),
         "msg_agreeing": MessageLookupByLibrary.simpleMessage(
             "Ang iyong ulat ay matagumpay na na-save!"),
-        "msg_confirmCalculateCells": m0,
+        "msg_confirmCalculateCells": m4,
         "msg_confirmClearAllValues": MessageLookupByLibrary.simpleMessage(
             "Sigurado ka bang nais mong linisin ang lahat ng mga halaga?"),
         "msg_reportDeleted":
             MessageLookupByLibrary.simpleMessage("Ulat na burado!"),
+        "mySubscription":
+            MessageLookupByLibrary.simpleMessage("Aking subscription"),
         "myeloblastTitle": MessageLookupByLibrary.simpleMessage("Myeloblasts"),
         "neoplasticClonalLymphocytes": MessageLookupByLibrary.simpleMessage(
             "Mga neoplastikong (clonal) lymphocytes"),
@@ -249,6 +292,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "neutrophilsTopic5": MessageLookupByLibrary.simpleMessage(
             "Mobilidad at Aktibidad: Ang mga neutrophils ay lubos na mobile at phagocytize bacteria."),
         "no": MessageLookupByLibrary.simpleMessage("Hindi"),
+        "noCellsIdentified": MessageLookupByLibrary.simpleMessage(
+            "Walang natukoy na selula sa larawang ito."),
         "noCoordinates":
             MessageLookupByLibrary.simpleMessage("Walang coordinates"),
         "noName": MessageLookupByLibrary.simpleMessage("Walang pangalan"),
@@ -265,6 +310,11 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Pangalan ng pasyente"),
         "pilosasTitle": MessageLookupByLibrary.simpleMessage("Hairy"),
         "pixKey": MessageLookupByLibrary.simpleMessage("Pix key"),
+        "planAllowance": m5,
+        "plansLoadFailed": MessageLookupByLibrary.simpleMessage(
+            "Hindi ma-load ang mga plano ng subscription."),
+        "plansUnavailable": MessageLookupByLibrary.simpleMessage(
+            "Walang available na plano sa store na ito sa ngayon."),
         "plasmaCells": MessageLookupByLibrary.simpleMessage("Mga plasma cell"),
         "plasmaCellsDescription": MessageLookupByLibrary.simpleMessage(
             "Mga selulang nagmula sa mga B lymphocyte na nag-mature na.\nMay nucleus na nasa gilid, chromatin na parang \'spoke wheel\', at cytoplasm na masyadong basophilic na may perinuclear halo (Golgi complex).\nHindi karaniwang nakikita sa dugo ng malulusog na indibidwal.\nMaaaring lumitaw sa multiple myeloma, mga talamak na pamamaga, o pagkatapos ng paglabas ng IL-6."),
@@ -276,8 +326,19 @@ class MessageLookup extends MessageLookupByLibrary {
         "ponteadoTitle":
             MessageLookupByLibrary.simpleMessage("Basophilic stippling"),
         "portuguese": MessageLookupByLibrary.simpleMessage("Portuges"),
+        "possibleCellConfusions": MessageLookupByLibrary.simpleMessage(
+            "Mga selulang maaaring mapagkamalan"),
+        "possibleFindings":
+            MessageLookupByLibrary.simpleMessage("Mga posibleng natuklasan"),
+        "predictionConfidence": m6,
+        "predictionDeformation": m7,
+        "predictionResembles": m8,
+        "privacyPolicyLabel":
+            MessageLookupByLibrary.simpleMessage("Patakaran sa privacy"),
         "promielocitosTitle":
             MessageLookupByLibrary.simpleMessage("Promyelocytes"),
+        "purchaseFailed": MessageLookupByLibrary.simpleMessage(
+            "Hindi nakumpleto ang pagbili."),
         "quantity": MessageLookupByLibrary.simpleMessage("Dami"),
         "rateUs": MessageLookupByLibrary.simpleMessage("I-rate kami"),
         "reactiveOrActivatedLymphocytes": MessageLookupByLibrary.simpleMessage(
@@ -291,11 +352,23 @@ class MessageLookup extends MessageLookupByLibrary {
         "reportSaved": MessageLookupByLibrary.simpleMessage("Ulat na-save"),
         "resetConfiguration":
             MessageLookupByLibrary.simpleMessage("I-reset ang configuration"),
+        "restorePurchases":
+            MessageLookupByLibrary.simpleMessage("Ibalik ang mga binili"),
+        "restorePurchasesFailed": MessageLookupByLibrary.simpleMessage(
+            "Hindi naibalik ang mga binili."),
         "reticulocitosTitle":
             MessageLookupByLibrary.simpleMessage("Reticulocytes"),
+        "rewardDailyLimit": MessageLookupByLibrary.simpleMessage(
+            "Hanggang 2 credit bawat araw (UTC)."),
+        "rewardLimit": MessageLookupByLibrary.simpleMessage(
+            "Naabot na ang limitasyon sa mga video. Subukan muli mamaya."),
+        "rewardUnavailable": MessageLookupByLibrary.simpleMessage(
+            "Walang available na video sa ngayon."),
         "save": MessageLookupByLibrary.simpleMessage("I-save"),
         "saveReport": MessageLookupByLibrary.simpleMessage(
             "Nais mo bang i-save ang ulat?"),
+        "saveReportQuestion": MessageLookupByLibrary.simpleMessage(
+            "Gusto mo bang i-save ang ulat?"),
         "savedReports":
             MessageLookupByLibrary.simpleMessage("Nai-save na mga Ulat"),
         "search": MessageLookupByLibrary.simpleMessage("Maghanap"),
@@ -303,6 +376,15 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Tingnan ang mga ulat"),
         "selectLanguage":
             MessageLookupByLibrary.simpleMessage("Piliin ang wika"),
+        "sendImageDisclosure": MessageLookupByLibrary.simpleMessage(
+            "Ipapadala ang larawan sa Google Gemini para sa pagsusuring pang-edukasyon. Gumamit lamang ng mga larawang walang impormasyong nagpapakilala sa pasyente."),
+        "sendImageTitle": MessageLookupByLibrary.simpleMessage(
+            "Ipadala ang larawan sa Gemini?"),
+        "sendReportDisclosure": MessageLookupByLibrary.simpleMessage(
+            "Ipapadala sa Google Gemini ang bilang ng mga selula at ang inilagay na edad para sa pagsusuring pang-edukasyon. Hindi ipapadala ang pangalan at mga tala."),
+        "sendReportTitle":
+            MessageLookupByLibrary.simpleMessage("Ipadala ang ulat sa Gemini?"),
+        "sendToAi": MessageLookupByLibrary.simpleMessage("Ipadala"),
         "settings": MessageLookupByLibrary.simpleMessage("Mga setting"),
         "shapeCells":
             MessageLookupByLibrary.simpleMessage("Hugis ng mga selula"),
@@ -311,13 +393,23 @@ class MessageLookup extends MessageLookupByLibrary {
         "spanish": MessageLookupByLibrary.simpleMessage("Espanyol"),
         "sub_msg_confirmCalculateCells": MessageLookupByLibrary.simpleMessage(
             "Nais mo bang kalkulahin ang bilang ng mga selula?"),
+        "subscriptionConfirmed": MessageLookupByLibrary.simpleMessage(
+            "Nakumpirma na ang subscription!"),
+        "subscriptionDisclosure": MessageLookupByLibrary.simpleMessage(
+            "Gumagamit ng 1 credit ang bawat pagsusuri ng larawan at 2 credit ang bawat pagsusuri ng ulat. Awtomatikong mare-renew ang subscription sa parehong presyo hanggang kanselahin mo ito. Kanselahin sa iyong store account nang hindi bababa sa 24 oras bago ang renewal."),
         "subtypesAndVariations": MessageLookupByLibrary.simpleMessage(
             "Mga subtype at pagkakaiba-ibang morpolohikal"),
         "support": MessageLookupByLibrary.simpleMessage("Suporta"),
+        "supportIdCopied":
+            MessageLookupByLibrary.simpleMessage("Nakopya na ang support ID."),
+        "supportIdCopyFailed": MessageLookupByLibrary.simpleMessage(
+            "Hindi nakopya ang support ID."),
         "supportOurProject": MessageLookupByLibrary.simpleMessage(
             "Suportahan ang aming proyekto"),
         "tagalog": MessageLookupByLibrary.simpleMessage("Tagalog"),
         "takePhoto": MessageLookupByLibrary.simpleMessage("Kumuha ng larawan"),
+        "termsOfUse":
+            MessageLookupByLibrary.simpleMessage("Mga tuntunin sa paggamit"),
         "thai": MessageLookupByLibrary.simpleMessage("Thai"),
         "thanks": MessageLookupByLibrary.simpleMessage("Pasasalamat"),
         "thanksMessage": MessageLookupByLibrary.simpleMessage(
@@ -335,8 +427,11 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Mga villous na lymphocytes"),
         "villousLymphocytesDescription": MessageLookupByLibrary.simpleMessage(
             "Mga mature at maliliit na selula na may oval na nucleus at siksik na chromatin.\nAng cytoplasm ay bahagyang basophilic at may mga villi sa isa o parehong dulo.\nKaugnay ng splenic marginal zone lymphoma."),
+        "watchForCredit": MessageLookupByLibrary.simpleMessage(
+            "Manood ng video para kumita ng 1 credit"),
         "whiteCells": MessageLookupByLibrary.simpleMessage("Puting mga selula"),
         "whySupport": MessageLookupByLibrary.simpleMessage("Bakit suportahan?"),
+        "yearlyPrice": m9,
         "yes": MessageLookupByLibrary.simpleMessage("Oo")
       };
 }

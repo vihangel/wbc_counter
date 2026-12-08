@@ -185,9 +185,9 @@ class TipsPage extends StatelessWidget {
                     final uri = Uri.parse(
                       'https://www.biomedicinapadrao.com.br/2020/01/como-identificar-linfocitos-reativos-e.html',
                     );
-                    if (!await launchUrl(uri)) {
+                    if (!await launchUrl(uri) && context.mounted) {
                       ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(content: Text('Could not open link')),
+                        SnackBar(content: Text(S.of(context).couldNotLaunch)),
                       );
                     }
                   },
@@ -205,9 +205,9 @@ class TipsPage extends StatelessWidget {
                     final uri = Uri.parse(
                       'https://www.google.com/search?q=Bain+BJ+Blood+Cells+Blackwell+4th+ed',
                     );
-                    if (!await launchUrl(uri)) {
+                    if (!await launchUrl(uri) && context.mounted) {
                       ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(content: Text('Could not open link')),
+                        SnackBar(content: Text(S.of(context).couldNotLaunch)),
                       );
                     }
                   },
@@ -225,9 +225,9 @@ class TipsPage extends StatelessWidget {
                     final uri = Uri.parse(
                       'https://imagebank.hematology.org/image/63363/neutrophil-and-lymphocytes?type=atlas',
                     );
-                    if (!await launchUrl(uri)) {
+                    if (!await launchUrl(uri) && context.mounted) {
                       ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(content: Text('Could not open link')),
+                        SnackBar(content: Text(S.of(context).couldNotLaunch)),
                       );
                     }
                   },

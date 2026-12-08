@@ -20,7 +20,25 @@ typedef String MessageIfAbsent(String messageStr, List<dynamic> args);
 class MessageLookup extends MessageLookupByLibrary {
   String get localeName => 'es';
 
-  static String m0(totalQuantity) => "Has agregado ${totalQuantity} células";
+  static String m0(value) => "Plan activo: ${value}";
+
+  static String m1(count) => "Créditos disponibles: ${count}";
+
+  static String m2(count) => "Créditos gratuitos restantes: ${count}";
+
+  static String m3(value) => "${value}/mes";
+
+  static String m4(totalQuantity) => "Has agregado ${totalQuantity} células";
+
+  static String m5(count) => "${count} créditos al mes, sin anuncios";
+
+  static String m6(value) => "Confianza: ${value}";
+
+  static String m7(value) => "Posible deformación: ${value}";
+
+  static String m8(value) => "Puede confundirse con: ${value}";
+
+  static String m9(value) => "${value}/año";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -29,11 +47,19 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Células anormales"),
         "about": MessageLookupByLibrary.simpleMessage("Acerca de"),
         "acantocitosTitle": MessageLookupByLibrary.simpleMessage("Acantocitos"),
+        "activePlan": m0,
+        "adPrivacy":
+            MessageLookupByLibrary.simpleMessage("Privacidad de anuncios"),
         "add": MessageLookupByLibrary.simpleMessage("Agregar"),
         "addImages": MessageLookupByLibrary.simpleMessage("Agregar imágenes"),
         "addNewAlertThreshold": MessageLookupByLibrary.simpleMessage(
             "Agregar nuevo umbral de alerta"),
         "age": MessageLookupByLibrary.simpleMessage("Edad"),
+        "aiAnalysis": MessageLookupByLibrary.simpleMessage("Análisis con IA"),
+        "aiAnalysisFailed": MessageLookupByLibrary.simpleMessage(
+            "No se pudo completar el análisis con IA. Inténtalo de nuevo."),
+        "aiEducationalDisclaimer": MessageLookupByLibrary.simpleMessage(
+            "El análisis con IA es educativo y no sustituye un informe profesional."),
         "aiHelpPage":
             MessageLookupByLibrary.simpleMessage("Página de Ayuda de IA"),
         "alertThresholds":
@@ -43,6 +69,9 @@ class MessageLookup extends MessageLookupByLibrary {
         "alvoTitle": MessageLookupByLibrary.simpleMessage("Células diana"),
         "analysisResults":
             MessageLookupByLibrary.simpleMessage("Resultados del Análisis"),
+        "analyzeWithAi":
+            MessageLookupByLibrary.simpleMessage("Analizar con IA"),
+        "analyzing": MessageLookupByLibrary.simpleMessage("Analizando…"),
         "appEvaluation":
             MessageLookupByLibrary.simpleMessage("Evaluación de la aplicación"),
         "arabic": MessageLookupByLibrary.simpleMessage("Árabe"),
@@ -50,6 +79,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Linfocitos atípicos"),
         "atypicalLymphocytesDescription": MessageLookupByLibrary.simpleMessage(
             "Engloban formas reactivas, neoplásicas o de malignidad indeterminada.\nPresentan alteraciones morfológicas que no se encuadran en patrones típicos, pudiendo variar en tamaño, forma y relación núcleo-citoplasma.\nSe informan cuando hay sospecha de activación inmunológica intensa, proliferación clonal incipiente o posible transformación neoplásica.\nDeben ser interpretados con cautela y correlacionados con hallazgos clínicos y de laboratorio."),
+        "availableCredits": m1,
         "backToMenu": MessageLookupByLibrary.simpleMessage("Volver al Menú"),
         "basophilsDescription": MessageLookupByLibrary.simpleMessage(
             "Los basófilos tienen un núcleo bilobulado, pero puede ser difícil de discernir debido a los gránulos densos. El citoplasma es de color azul oscuro a negro debido a los gránulos basófilos. Son similares en tamaño a los neutrófilos y eosinófilos. Tienen gránulos densos, que ocultan la visión del núcleo. Están involucrados en reacciones alérgicas graves y respuestas inmunes."),
@@ -84,11 +114,18 @@ class MessageLookup extends MessageLookupByLibrary {
         "confirmDeleteReport": MessageLookupByLibrary.simpleMessage(
             "¿Estás seguro de que quieres eliminar este informe?"),
         "contactUs": MessageLookupByLibrary.simpleMessage("Contáctanos"),
+        "continu": MessageLookupByLibrary.simpleMessage("Continuar"),
         "contraidasTitle":
             MessageLookupByLibrary.simpleMessage("Células contraídas"),
         "coordinate": MessageLookupByLibrary.simpleMessage("Coordenada"),
+        "copySupportId":
+            MessageLookupByLibrary.simpleMessage("Copiar ID de soporte"),
         "couldNotLaunch":
             MessageLookupByLibrary.simpleMessage("No se pudo lanzar"),
+        "creditAdded":
+            MessageLookupByLibrary.simpleMessage("Se añadió 1 crédito."),
+        "creditPending": MessageLookupByLibrary.simpleMessage(
+            "El crédito aparecerá cuando AdMob confirme la recompensa."),
         "cristaishTitle":
             MessageLookupByLibrary.simpleMessage("Cristales de hemoglobina"),
         "cytoplasmicInclusionsTitle":
@@ -146,6 +183,9 @@ class MessageLookup extends MessageLookupByLibrary {
             "Presentan un núcleo irregular, convoluto, con aspecto de flor.\nAlgunas exhiben nucléolos evidentes.\nSe encuentran en la leucemia/linfoma de células T del adulto, asociadas al virus HTLV-1."),
         "foicesTitle":
             MessageLookupByLibrary.simpleMessage("Células falciformes"),
+        "freeCreditsRemaining": m2,
+        "freePlanAllowance": MessageLookupByLibrary.simpleMessage(
+            "El plan gratuito incluye 3 créditos al mes."),
         "french": MessageLookupByLibrary.simpleMessage("Francés"),
         "german": MessageLookupByLibrary.simpleMessage("Alemán"),
         "hairyCells": MessageLookupByLibrary.simpleMessage("Células pilosas"),
@@ -213,6 +253,7 @@ class MessageLookup extends MessageLookupByLibrary {
             "Gránulos citoplasmáticos: Por lo general, no tienen gránulos visibles."),
         "monocytesTopic5": MessageLookupByLibrary.simpleMessage(
             "Movilidad y actividad: Son móviles y se diferencian en macrófagos cuando se desplazan a los tejidos."),
+        "monthlyPrice": m3,
         "mordidasTitle":
             MessageLookupByLibrary.simpleMessage("Células mordidas"),
         "moreExamples": MessageLookupByLibrary.simpleMessage("Más Ejemplos"),
@@ -221,11 +262,13 @@ class MessageLookup extends MessageLookupByLibrary {
             "Plasmocitos que contienen inclusiones esféricas en el citoplasma (vesículas repletas de inmunoglobulinas).\nAparecen en la plasmocitosis reactiva, el mieloma múltiple y los linfomas de células B grandes."),
         "msg_agreeing": MessageLookupByLibrary.simpleMessage(
             "¡Tu informe se ha guardado con éxito!"),
-        "msg_confirmCalculateCells": m0,
+        "msg_confirmCalculateCells": m4,
         "msg_confirmClearAllValues": MessageLookupByLibrary.simpleMessage(
             "¿Estás seguro de que quieres limpiar todos los valores?"),
         "msg_reportDeleted":
             MessageLookupByLibrary.simpleMessage("Informe eliminado"),
+        "mySubscription":
+            MessageLookupByLibrary.simpleMessage("Mi suscripción"),
         "myeloblastTitle": MessageLookupByLibrary.simpleMessage("Mieloblasto"),
         "neoplasticClonalLymphocytes": MessageLookupByLibrary.simpleMessage(
             "Linfocitos neoplásicos (clonales)"),
@@ -246,6 +289,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "neutrophilsTopic5": MessageLookupByLibrary.simpleMessage(
             "Movilidad y actividad: Los neutrófilos son altamente móviles y fagocitan bacterias."),
         "no": MessageLookupByLibrary.simpleMessage("No"),
+        "noCellsIdentified": MessageLookupByLibrary.simpleMessage(
+            "No se pudieron identificar células en esta imagen."),
         "noCoordinates":
             MessageLookupByLibrary.simpleMessage("Sin coordenadas"),
         "noName": MessageLookupByLibrary.simpleMessage("Sin nombre"),
@@ -261,6 +306,11 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Nombre del paciente"),
         "pilosasTitle": MessageLookupByLibrary.simpleMessage("Pilosas"),
         "pixKey": MessageLookupByLibrary.simpleMessage("Clave Pix"),
+        "planAllowance": m5,
+        "plansLoadFailed": MessageLookupByLibrary.simpleMessage(
+            "No se pudieron cargar los planes."),
+        "plansUnavailable": MessageLookupByLibrary.simpleMessage(
+            "Por ahora no hay planes disponibles en esta tienda."),
         "plasmaCells": MessageLookupByLibrary.simpleMessage("Plasmocitos"),
         "plasmaCellsDescription": MessageLookupByLibrary.simpleMessage(
             "Células derivadas de linfocitos B diferenciados.\nPoseen núcleo excéntrico, cromatina en “rueda de carro” y citoplasma fuertemente basófilo con halo perinuclear (complejo de Golgi).\nNo aparecen en sangre periférica normal.\nPueden surgir en el mieloma múltiple, inflamaciones crónicas o tras la liberación de IL-6."),
@@ -272,8 +322,19 @@ class MessageLookup extends MessageLookupByLibrary {
         "ponteadoTitle":
             MessageLookupByLibrary.simpleMessage("Punteado basófilo"),
         "portuguese": MessageLookupByLibrary.simpleMessage("Portugués"),
+        "possibleCellConfusions": MessageLookupByLibrary.simpleMessage(
+            "Células que pueden confundirse"),
+        "possibleFindings":
+            MessageLookupByLibrary.simpleMessage("Posibles hallazgos"),
+        "predictionConfidence": m6,
+        "predictionDeformation": m7,
+        "predictionResembles": m8,
+        "privacyPolicyLabel":
+            MessageLookupByLibrary.simpleMessage("Política de privacidad"),
         "promielocitosTitle":
             MessageLookupByLibrary.simpleMessage("Promielocitos"),
+        "purchaseFailed": MessageLookupByLibrary.simpleMessage(
+            "No se pudo completar la compra."),
         "quantity": MessageLookupByLibrary.simpleMessage("Cantidad"),
         "rateUs": MessageLookupByLibrary.simpleMessage("Califícanos"),
         "reactiveOrActivatedLymphocytes": MessageLookupByLibrary.simpleMessage(
@@ -287,10 +348,22 @@ class MessageLookup extends MessageLookupByLibrary {
         "reportSaved": MessageLookupByLibrary.simpleMessage("Informe guardado"),
         "resetConfiguration":
             MessageLookupByLibrary.simpleMessage("Restablecer configuración"),
+        "restorePurchases":
+            MessageLookupByLibrary.simpleMessage("Restaurar compras"),
+        "restorePurchasesFailed": MessageLookupByLibrary.simpleMessage(
+            "No se pudieron restaurar las compras."),
         "reticulocitosTitle":
             MessageLookupByLibrary.simpleMessage("Reticulocitos"),
+        "rewardDailyLimit": MessageLookupByLibrary.simpleMessage(
+            "Hasta 2 créditos al día (UTC)."),
+        "rewardLimit": MessageLookupByLibrary.simpleMessage(
+            "Se alcanzó el límite de vídeos. Inténtalo más tarde."),
+        "rewardUnavailable": MessageLookupByLibrary.simpleMessage(
+            "No hay vídeos disponibles en este momento."),
         "save": MessageLookupByLibrary.simpleMessage("Guardar"),
         "saveReport": MessageLookupByLibrary.simpleMessage(
+            "¿Quieres guardar el informe?"),
+        "saveReportQuestion": MessageLookupByLibrary.simpleMessage(
             "¿Quieres guardar el informe?"),
         "savedReports":
             MessageLookupByLibrary.simpleMessage("Informes guardados"),
@@ -298,6 +371,15 @@ class MessageLookup extends MessageLookupByLibrary {
         "seeReports": MessageLookupByLibrary.simpleMessage("Ver informes"),
         "selectLanguage":
             MessageLookupByLibrary.simpleMessage("Seleccionar Idioma"),
+        "sendImageDisclosure": MessageLookupByLibrary.simpleMessage(
+            "La imagen se enviará a Google Gemini para un análisis educativo. Usa solo fotos sin datos que identifiquen a pacientes."),
+        "sendImageTitle":
+            MessageLookupByLibrary.simpleMessage("¿Enviar la imagen a Gemini?"),
+        "sendReportDisclosure": MessageLookupByLibrary.simpleMessage(
+            "El recuento celular y la edad indicada se enviarán a Google Gemini para un análisis educativo. El nombre y las notas no se enviarán."),
+        "sendReportTitle": MessageLookupByLibrary.simpleMessage(
+            "¿Enviar el informe a Gemini?"),
+        "sendToAi": MessageLookupByLibrary.simpleMessage("Enviar"),
         "settings": MessageLookupByLibrary.simpleMessage("Configuraciones"),
         "shapeCells":
             MessageLookupByLibrary.simpleMessage("Forma de las células"),
@@ -307,13 +389,23 @@ class MessageLookup extends MessageLookupByLibrary {
         "spanish": MessageLookupByLibrary.simpleMessage("Español"),
         "sub_msg_confirmCalculateCells": MessageLookupByLibrary.simpleMessage(
             "¿Quieres seguir agregando o generar el informe?"),
+        "subscriptionConfirmed":
+            MessageLookupByLibrary.simpleMessage("¡Suscripción confirmada!"),
+        "subscriptionDisclosure": MessageLookupByLibrary.simpleMessage(
+            "Cada análisis de foto usa 1 crédito y cada análisis de informe usa 2. La suscripción se renueva automáticamente al mismo precio hasta que la canceles. Cancélala en tu cuenta de la tienda al menos 24 horas antes de la renovación."),
         "subtypesAndVariations": MessageLookupByLibrary.simpleMessage(
             "Subtipos y variaciones morfológicas"),
         "support": MessageLookupByLibrary.simpleMessage("Apoyo"),
+        "supportIdCopied":
+            MessageLookupByLibrary.simpleMessage("ID de soporte copiado."),
+        "supportIdCopyFailed": MessageLookupByLibrary.simpleMessage(
+            "No se pudo copiar el ID de soporte."),
         "supportOurProject":
             MessageLookupByLibrary.simpleMessage("Apoya nuestro proyecto"),
         "tagalog": MessageLookupByLibrary.simpleMessage("Tagalo"),
         "takePhoto": MessageLookupByLibrary.simpleMessage("Tomar foto"),
+        "termsOfUse":
+            MessageLookupByLibrary.simpleMessage("Condiciones de uso"),
         "thai": MessageLookupByLibrary.simpleMessage("Tailandés"),
         "thanks":
             MessageLookupByLibrary.simpleMessage("Mensaje de agradecimiento"),
@@ -332,9 +424,12 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Linfocitos vellosos"),
         "villousLymphocytesDescription": MessageLookupByLibrary.simpleMessage(
             "Maduros y pequeños, con núcleo ovalado y cromatina compactada.\nEl citoplasma es ligeramente basófilo y presenta vellosidades en uno o ambos extremos.\nAsociados al linfoma de la zona marginal esplénica."),
+        "watchForCredit": MessageLookupByLibrary.simpleMessage(
+            "Ver un vídeo y ganar 1 crédito"),
         "whiteCells": MessageLookupByLibrary.simpleMessage("Células blancas"),
         "whySupport":
             MessageLookupByLibrary.simpleMessage("¿Por qué apoyarnos?"),
+        "yearlyPrice": m9,
         "yes": MessageLookupByLibrary.simpleMessage("Sí")
       };
 }

@@ -260,10 +260,10 @@ class S {
     );
   }
 
-  /// `Do you want to continue adding or generating the report?`
+  /// `Are you sure you want to clear all counts?`
   String get msg_confirmClearAllValues {
     return Intl.message(
-      'Do you want to continue adding or generating the report?',
+      'Are you sure you want to clear all counts?',
       name: 'msg_confirmClearAllValues',
       desc: '',
       args: [],
@@ -740,10 +740,10 @@ class S {
     );
   }
 
-  /// `Before leaving`
+  /// `Before you leave`
   String get beforeLeaving {
     return Intl.message(
-      'Before leaving',
+      'Before you leave',
       name: 'beforeLeaving',
       desc: '',
       args: [],
@@ -2035,6 +2035,446 @@ class S {
     return Intl.message(
       'Cytoplasmic Inclusions',
       name: 'cytoplasmicInclusionsTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Send image to Gemini?`
+  String get sendImageTitle {
+    return Intl.message(
+      'Send image to Gemini?',
+      name: 'sendImageTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `The image will be sent to Google Gemini for educational analysis. Use only photos without information that identifies patients.`
+  String get sendImageDisclosure {
+    return Intl.message(
+      'The image will be sent to Google Gemini for educational analysis. Use only photos without information that identifies patients.',
+      name: 'sendImageDisclosure',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Send report to Gemini?`
+  String get sendReportTitle {
+    return Intl.message(
+      'Send report to Gemini?',
+      name: 'sendReportTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `The cell counts and the age you entered will be sent to Google Gemini for educational analysis. Name and notes are not sent.`
+  String get sendReportDisclosure {
+    return Intl.message(
+      'The cell counts and the age you entered will be sent to Google Gemini for educational analysis. Name and notes are not sent.',
+      name: 'sendReportDisclosure',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Send`
+  String get sendToAi {
+    return Intl.message(
+      'Send',
+      name: 'sendToAi',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No cells could be identified in this image.`
+  String get noCellsIdentified {
+    return Intl.message(
+      'No cells could be identified in this image.',
+      name: 'noCellsIdentified',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Could not complete the AI analysis. Try again.`
+  String get aiAnalysisFailed {
+    return Intl.message(
+      'Could not complete the AI analysis. Try again.',
+      name: 'aiAnalysisFailed',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Confidence: {value}`
+  String predictionConfidence(String value) {
+    return Intl.message(
+      'Confidence: $value',
+      name: 'predictionConfidence',
+      desc: '',
+      args: [value],
+    );
+  }
+
+  /// `Possible deformation: {value}`
+  String predictionDeformation(String value) {
+    return Intl.message(
+      'Possible deformation: $value',
+      name: 'predictionDeformation',
+      desc: '',
+      args: [value],
+    );
+  }
+
+  /// `May be mistaken for: {value}`
+  String predictionResembles(String value) {
+    return Intl.message(
+      'May be mistaken for: $value',
+      name: 'predictionResembles',
+      desc: '',
+      args: [value],
+    );
+  }
+
+  /// `1 credit added.`
+  String get creditAdded {
+    return Intl.message(
+      '1 credit added.',
+      name: 'creditAdded',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Your credit will appear after AdMob confirms the reward.`
+  String get creditPending {
+    return Intl.message(
+      'Your credit will appear after AdMob confirms the reward.',
+      name: 'creditPending',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Video limit reached. Try again later.`
+  String get rewardLimit {
+    return Intl.message(
+      'Video limit reached. Try again later.',
+      name: 'rewardLimit',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No video is available right now.`
+  String get rewardUnavailable {
+    return Intl.message(
+      'No video is available right now.',
+      name: 'rewardUnavailable',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Support ID copied.`
+  String get supportIdCopied {
+    return Intl.message(
+      'Support ID copied.',
+      name: 'supportIdCopied',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Could not copy your support ID.`
+  String get supportIdCopyFailed {
+    return Intl.message(
+      'Could not copy your support ID.',
+      name: 'supportIdCopyFailed',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Available credits: {count}`
+  String availableCredits(int count) {
+    return Intl.message(
+      'Available credits: $count',
+      name: 'availableCredits',
+      desc: '',
+      args: [count],
+    );
+  }
+
+  /// `Watch a video and earn 1 credit`
+  String get watchForCredit {
+    return Intl.message(
+      'Watch a video and earn 1 credit',
+      name: 'watchForCredit',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Up to 2 credits per day (UTC).`
+  String get rewardDailyLimit {
+    return Intl.message(
+      'Up to 2 credits per day (UTC).',
+      name: 'rewardDailyLimit',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Ad privacy`
+  String get adPrivacy {
+    return Intl.message(
+      'Ad privacy',
+      name: 'adPrivacy',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Copy support ID`
+  String get copySupportId {
+    return Intl.message(
+      'Copy support ID',
+      name: 'copySupportId',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Analyzing…`
+  String get analyzing {
+    return Intl.message(
+      'Analyzing…',
+      name: 'analyzing',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Analyze with AI`
+  String get analyzeWithAi {
+    return Intl.message(
+      'Analyze with AI',
+      name: 'analyzeWithAi',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Do you want to save the report?`
+  String get saveReportQuestion {
+    return Intl.message(
+      'Do you want to save the report?',
+      name: 'saveReportQuestion',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `AI analysis`
+  String get aiAnalysis {
+    return Intl.message(
+      'AI analysis',
+      name: 'aiAnalysis',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Possible findings`
+  String get possibleFindings {
+    return Intl.message(
+      'Possible findings',
+      name: 'possibleFindings',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Cells that may be confused`
+  String get possibleCellConfusions {
+    return Intl.message(
+      'Cells that may be confused',
+      name: 'possibleCellConfusions',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `AI analysis is for educational use and does not replace a professional report.`
+  String get aiEducationalDisclaimer {
+    return Intl.message(
+      'AI analysis is for educational use and does not replace a professional report.',
+      name: 'aiEducationalDisclaimer',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `My subscription`
+  String get mySubscription {
+    return Intl.message(
+      'My subscription',
+      name: 'mySubscription',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Subscription confirmed!`
+  String get subscriptionConfirmed {
+    return Intl.message(
+      'Subscription confirmed!',
+      name: 'subscriptionConfirmed',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Could not load subscription plans.`
+  String get plansLoadFailed {
+    return Intl.message(
+      'Could not load subscription plans.',
+      name: 'plansLoadFailed',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Could not complete the purchase.`
+  String get purchaseFailed {
+    return Intl.message(
+      'Could not complete the purchase.',
+      name: 'purchaseFailed',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Could not restore purchases.`
+  String get restorePurchasesFailed {
+    return Intl.message(
+      'Could not restore purchases.',
+      name: 'restorePurchasesFailed',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `The free plan includes 3 credits per month.`
+  String get freePlanAllowance {
+    return Intl.message(
+      'The free plan includes 3 credits per month.',
+      name: 'freePlanAllowance',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Plans are currently unavailable in this store.`
+  String get plansUnavailable {
+    return Intl.message(
+      'Plans are currently unavailable in this store.',
+      name: 'plansUnavailable',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Restore purchases`
+  String get restorePurchases {
+    return Intl.message(
+      'Restore purchases',
+      name: 'restorePurchases',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Privacy policy`
+  String get privacyPolicyLabel {
+    return Intl.message(
+      'Privacy policy',
+      name: 'privacyPolicyLabel',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Terms of use`
+  String get termsOfUse {
+    return Intl.message(
+      'Terms of use',
+      name: 'termsOfUse',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Active plan: {value}`
+  String activePlan(String value) {
+    return Intl.message(
+      'Active plan: $value',
+      name: 'activePlan',
+      desc: '',
+      args: [value],
+    );
+  }
+
+  /// `Free credits remaining: {count}`
+  String freeCreditsRemaining(int count) {
+    return Intl.message(
+      'Free credits remaining: $count',
+      name: 'freeCreditsRemaining',
+      desc: '',
+      args: [count],
+    );
+  }
+
+  /// `{count} credits per month, no ads`
+  String planAllowance(int count) {
+    return Intl.message(
+      '$count credits per month, no ads',
+      name: 'planAllowance',
+      desc: '',
+      args: [count],
+    );
+  }
+
+  /// `{value}/month`
+  String monthlyPrice(String value) {
+    return Intl.message(
+      '$value/month',
+      name: 'monthlyPrice',
+      desc: '',
+      args: [value],
+    );
+  }
+
+  /// `{value}/year`
+  String yearlyPrice(String value) {
+    return Intl.message(
+      '$value/year',
+      name: 'yearlyPrice',
+      desc: '',
+      args: [value],
+    );
+  }
+
+  /// `Each photo analysis uses 1 credit and each report analysis uses 2. The subscription renews automatically at the same price until you cancel. Cancel in your store account at least 24 hours before renewal.`
+  String get subscriptionDisclosure {
+    return Intl.message(
+      'Each photo analysis uses 1 credit and each report analysis uses 2. The subscription renews automatically at the same price until you cancel. Cancel in your store account at least 24 hours before renewal.',
+      name: 'subscriptionDisclosure',
       desc: '',
       args: [],
     );

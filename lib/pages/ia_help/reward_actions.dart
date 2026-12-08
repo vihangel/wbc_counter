@@ -1,3 +1,4 @@
+import 'package:wbc_counter/generated/l10n.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -8,9 +9,7 @@ import 'package:wbc_counter/repositories/auth_repository.dart';
 import 'package:wbc_counter/repositories/reward_repository.dart';
 
 class RewardActions extends StatefulWidget {
-  const RewardActions({super.key, required this.isPortuguese});
-
-  final bool isPortuguese;
+  const RewardActions({super.key});
 
   @override
   State<RewardActions> createState() => _RewardActionsState();
@@ -20,8 +19,6 @@ class _RewardActionsState extends State<RewardActions> {
   final _repository = RewardRepository();
   bool _busy = false;
   bool _privacyOptions = false;
-
-  String _t(String pt, String en) => widget.isPortuguese ? pt : en;
 
   void _message(String message) {
     if (!mounted) return;
@@ -33,22 +30,18 @@ class _RewardActionsState extends State<RewardActions> {
     setState(() => _busy = true);
     try {
       final result = await _repository.show();
+      if (!mounted) return;
+      final s = S.of(context);
       final message = switch (result) {
-        RewardResult.credited => _t('1 crédito adicionado.', '1 credit added.'),
-        RewardResult.pending => _t(
-            'O crédito aparecerá após a confirmação do AdMob.',
-            'Your credit will appear after AdMob confirms the reward.',
-          ),
-        RewardResult.limit => _t('Limite de vídeos atingido. Tente mais tarde.',
-            'Video limit reached. Try again later.'),
-        RewardResult.unavailable => _t('Vídeo indisponível no momento.',
-            'No video is available right now.'),
+        RewardResult.credited => s.creditAdded,
+        RewardResult.pending => s.creditPending,
+        RewardResult.limit => s.rewardLimit,
+        RewardResult.unavailable => s.rewardUnavailable,
         RewardResult.dismissed => null,
       };
       if (message != null) _message(message);
     } catch (_) {
-      _message(_t('Vídeo indisponível no momento.',
-          'No video is available right now.'));
+      if (mounted) _message(S.of(context).rewardUnavailable);
     } finally {
       await _refreshPrivacyOptions();
       if (mounted) setState(() => _busy = false);
@@ -80,10 +73,9 @@ class _RewardActionsState extends State<RewardActions> {
     try {
       final id = await AuthRepository().ensureSignedIn();
       await Clipboard.setData(ClipboardData(text: id));
-      _message(_t('ID de suporte copiado.', 'Support ID copied.'));
+      if (mounted) _message(S.of(context).supportIdCopied);
     } catch (_) {
-      _message(_t(
-          'Não foi possível copiar o ID.', 'Could not copy your support ID.'));
+      if (mounted) _message(S.of(context).supportIdCopyFailed);
     }
   }
 
@@ -98,31 +90,28 @@ class _RewardActionsState extends State<RewardActions> {
       children: [
         if (credits.isReady)
           Text(
-            _t('Créditos disponíveis: ${credits.status.creditsRemaining}',
-                'Available credits: ${credits.status.creditsRemaining}'),
+            S.of(context).availableCredits(credits.status.creditsRemaining),
             textAlign: TextAlign.center,
           ),
         if (mobile) ...[
           OutlinedButton.icon(
             onPressed: _busy ? null : _watch,
             icon: const Icon(Icons.ondemand_video_outlined),
-            label: Text(_t('Assistir a um vídeo e ganhar 1 crédito',
-                'Watch a video and earn 1 credit')),
+            label: Text(S.of(context).watchForCredit),
           ),
           Text(
-            _t('Até 2 créditos por dia (UTC).',
-                'Up to 2 credits per day (UTC).'),
+            S.of(context).rewardDailyLimit,
             textAlign: TextAlign.center,
           ),
         ],
         if (_privacyOptions)
           TextButton(
             onPressed: () => ConsentForm.showPrivacyOptionsForm((_) {}),
-            child: Text(_t('Privacidade dos anúncios', 'Ad privacy')),
+            child: Text(S.of(context).adPrivacy),
           ),
         TextButton(
           onPressed: _busy ? null : _copySupportId,
-          child: Text(_t('Copiar ID de suporte', 'Copy support ID')),
+          child: Text(S.of(context).copySupportId),
         ),
       ],
     );

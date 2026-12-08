@@ -1,5 +1,4 @@
 import 'dart:developer';
-import 'dart:io';
 
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
@@ -15,6 +14,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:wbc_counter/bloc/cell_count/cell_count_bloc.dart';
 import 'package:wbc_counter/bloc/local_reports/local_reports_bloc.dart';
 import 'package:wbc_counter/bloc/theme/theme_bloc.dart';
+import 'package:wbc_counter/core/app_locale.dart';
 import 'package:wbc_counter/core/subscription/credits_status_notifier.dart';
 import 'package:wbc_counter/core/supabase_config.dart';
 import 'package:wbc_counter/db_helper/saved_reports_db/hive_helper_reports.dart';
@@ -51,22 +51,9 @@ Future<void> main() async {
   }
 
   await checkFirstTimeUse();
-  await checkLanguage();
+  await loadAppLocale();
 
   runApp(const MyApp());
-}
-
-Future<void> checkLanguage() async {
-  final prefs = await SharedPreferences.getInstance();
-  if (prefs.getString('language') == null) {
-    kIsWeb
-        ? await prefs.setString('language', 'en')
-        : await prefs.setString(
-            'language', Platform.localeName.substring(3, 5).toLowerCase());
-  }
-  lang = prefs.getString('language')!;
-
-  await S.load(Locale.fromSubtags(languageCode: lang));
 }
 
 Future<void> checkFirstTimeUse() async {
@@ -94,15 +81,16 @@ Future<void> hiveInitialize() async {
   await Hive.openBox<TotalCellsBlood>('DB_CELLS');
 }
 
-late String lang;
-
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return ChangeNotifierProvider(
-      create: (context) => CreditsStatusNotifier()..start(),
+    return MultiProvider(
+      providers: [
+        ChangeNotifierProvider(create: (_) => CreditsStatusNotifier()..start()),
+        ChangeNotifierProvider.value(value: appLocale),
+      ],
       child: MultiBlocProvider(
         providers: [
           BlocProvider<ThemeAppBloc>(create: (context) => ThemeAppBloc()),
@@ -232,15 +220,14 @@ class MyApp extends StatelessWidget {
                   ),
                 ),
               ),
-
               localizationsDelegates: const [
                 S.delegate,
                 GlobalMaterialLocalizations.delegate,
                 GlobalWidgetsLocalizations.delegate,
                 GlobalCupertinoLocalizations.delegate,
               ],
-              //locale: Locale.fromSubtags(languageCode: lang),
-              // supportedLocales: S.delegate.supportedLocales,
+              locale: context.watch<ValueNotifier<Locale>>().value,
+              supportedLocales: S.delegate.supportedLocales,
               debugShowCheckedModeBanner: false,
               home: const HomePage(),
             );
