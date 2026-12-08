@@ -133,7 +133,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "estomatocitosTitle":
             MessageLookupByLibrary.simpleMessage("स्टोमैटोसाइट्स"),
         "experimentalFeature": MessageLookupByLibrary.simpleMessage(
-            "यह सुविधा प्रयोगात्मक है और रोबोफ्लो एपीआई का उपयोग कर रही है।"),
+            "यह सुविधा प्रयोगात्मक है और Gemini एपीआई का उपयोग कर रही है।"),
         "explainCount": MessageLookupByLibrary.simpleMessage(
             "यह सिर्फ एक कैलकुलेटर है, डेटा को एक स्वास्थ्य पेशेवर द्वारा जोड़ा, व्याख्या और गणना की जानी चाहिए। यहां देखें"),
         "explainWhySupport": MessageLookupByLibrary.simpleMessage(

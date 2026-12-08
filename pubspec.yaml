@@ -6,7 +6,7 @@ description: A new Flutter project.
 # pub.dev using `flutter pub publish`. This is preferred for private packages.
 publish_to: "none" # Remove this line if you wish to publish to pub.dev
 
-version: 1.0.9+14
+version: 1.1.0+17
 
 environment:
   sdk: ">=3.6.0 <4.0.0"
@@ -52,6 +52,8 @@ dependencies:
   image: ^4.5.4
   firebase_storage: ^13.4.6
   google_mobile_ads: ^9.1.0
+  supabase_flutter: ^2.8.0
+  in_app_purchase: ^3.2.4
 
 dev_dependencies:
   flutter_test:

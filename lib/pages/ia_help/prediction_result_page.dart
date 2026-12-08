@@ -2,7 +2,10 @@ import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
+import 'package:provider/provider.dart';
+import 'package:wbc_counter/repositories/reward_repository.dart';
 import 'package:wbc_counter/core/ad_constants.dart';
+import 'package:wbc_counter/core/subscription/credits_status_notifier.dart';
 import 'package:wbc_counter/generated/l10n.dart';
 import 'package:wbc_counter/models/predicition_model.dart';
 import 'package:wbc_counter/pages/ia_help/widget/prediction_widget.dart';
@@ -58,13 +61,21 @@ class _ResultsPageState extends State<ResultsPage> {
             ),
             const SizedBox(height: 16),
             Expanded(
-              child: ListView.builder(
-                itemCount: widget.predictions.length,
-                itemBuilder: (context, index) {
-                  return PredictionWidget(
-                      prediction: widget.predictions[index]);
-                },
-              ),
+              child: widget.predictions.isEmpty
+                  ? Center(
+                      child: Text(Localizations.localeOf(context)
+                                  .languageCode ==
+                              'pt'
+                          ? 'Nenhuma célula pôde ser identificada nesta imagem.'
+                          : 'No cells could be identified in this image.'),
+                    )
+                  : ListView.builder(
+                      itemCount: widget.predictions.length,
+                      itemBuilder: (context, index) {
+                        return PredictionWidget(
+                            prediction: widget.predictions[index]);
+                      },
+                    ),
             ),
             ElevatedButton(
               onPressed: () {
@@ -86,13 +97,16 @@ class _ResultsPageState extends State<ResultsPage> {
     );
   }
 
-  void loadBannerAd() {
+  Future<void> loadBannerAd() async {
+    if (!await RewardRepository().canRequestAds() || !mounted) return;
+    if (context.read<CreditsStatusNotifier>().status.isSubscriber) return;
     _bannerAd = BannerAd(
       adUnitId: AdConstants.bannerAdUnitId,
       size: AdSize.banner,
       request: const AdRequest(),
       listener: BannerAdListener(
         onAdLoaded: (Ad ad) {
+          if (!mounted) return;
           setState(() {
             _isBannerAdLoaded = true;
           });

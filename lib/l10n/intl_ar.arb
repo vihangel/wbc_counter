@@ -135,7 +135,7 @@
     "pilosasTitle": "الخلايا الشعرية",
     "myeloblastTitle": "الخلايا الأرومية النخاعية",
     "bastoneteTitle": "الخلايا العصوية",
-    "experimentalFeature": "هذه الميزة تجريبية وتستخدم واجهة برمجة تطبيقات Roboflow.",
+    "experimentalFeature": "هذه الميزة تجريبية وتستخدم واجهة برمجة تطبيقات Gemini.",
     "dataDisclaimer": "يجب عدم اعتبار البيانات المقدمة مطلقة أو تأكيدية.",
     "uploadFromGallery": "تحميل من المعرض",
     "useCamera": "استخدام الكاميرا",

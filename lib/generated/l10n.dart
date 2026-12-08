@@ -1400,10 +1400,10 @@ class S {
     );
   }
 
-  /// `This feature is experimental and is using the Roboflow API.`
+  /// `This feature is experimental and is using the Gemini API.`
   String get experimentalFeature {
     return Intl.message(
-      'This feature is experimental and is using the Roboflow API.',
+      'This feature is experimental and is using the Gemini API.',
       name: 'experimentalFeature',
       desc: '',
       args: [],
