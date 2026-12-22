@@ -3,7 +3,7 @@ class LegalLinks {
   LegalLinks._();
 
   static const privacyPolicy =
-      'https://vihangel.github.io/wbc_counter/privacidade.html';
+      'https://www.vihangel.com.br/projetos/leucograma/politica-de-privacidade';
 
   /// Contrato de licença padrão da Apple, aplicável só ao iOS.
   static const appleTerms =
